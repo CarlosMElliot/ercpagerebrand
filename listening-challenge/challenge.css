@@ -79,3 +79,21 @@
 @media(prefers-reduced-motion:reduce){.lc-library-card{transition:none}}
 
 .lc-sim-audio{display:block;width:min(100%,320px);height:40px;margin-top:1px}.lc-sim-player{gap:9px}.lc-sim-player strong{font-size:clamp(19px,2.5vw,36px)}@media(max-width:480px){.lc-sim-player{height:auto;min-height:100%;gap:7px}.lc-sim-audio{height:32px}.lc-video:has(.lc-sim-player){aspect-ratio:auto;min-height:230px}}
+
+/* Editorial photographs for audio scenarios; use the same media framing as the video challenge. */
+.lc-library-photo img,.lc-sim-preview img{object-position:center 44%}
+.lc-library-photo>span{z-index:1}
+.lc-library-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10243b22,transparent 50%);pointer-events:none}
+.lc-sim-preview img[hidden]{display:none}
+.lc-sim-preview:focus-visible{outline:3px solid #d3ac42;outline-offset:-4px}
+.lc-sim-player{background:#f8fafc;color:var(--lc-navy);height:auto;min-height:0;padding:16px 20px;gap:8px;border-bottom:1px solid #e4e8ed;text-align:center}
+.lc-sim-player p{color:#526579}
+.lc-sim-controls button{background:var(--lc-blue);color:white;border-color:var(--lc-blue)}
+.lc-sim-controls button.secondary{background:#fff;color:var(--lc-blue);border-color:#cbd7e3}
+.lc-sim-controls button:focus-visible{outline:2px solid #b88c26;outline-offset:2px}
+.lc-sim-audio{width:min(100%,440px)}
+.lc-photo-credits{font-size:12px;color:#58697b;margin-top:8px}
+.lc-photo-credits summary{cursor:pointer;color:var(--lc-blue);width:fit-content}
+.lc-photo-credits p{margin:6px 0 0;line-height:1.6}
+.lc-photo-credits a{text-decoration:underline}
+@media(max-width:480px){.lc-sim-player{height:auto;min-height:0;padding:12px 10px}}

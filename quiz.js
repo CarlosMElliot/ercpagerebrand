@@ -119,12 +119,20 @@
     $('lc-video-heading').textContent='Escucha el escenario';
     $('lc-listen-tip').textContent='Escucha primero a velocidad normal. Repite si lo necesitas. Si el audio no carga, abre el texto y usa el reto como práctica de lectura.';
     $('lc-disclaimer').textContent='Escenario original de ERC · narración generada con IA, no una grabación real. El resultado refleja tus respuestas a este reto y no certifica tu nivel ni que hayas escuchado el audio.';
-    $('lc-video-meta').textContent='Material original ERC · narración generada con IA';
+    $('lc-video-meta').textContent='Material original ERC · narración generada con IA · foto ilustrativa';
     document.title=moduleInfo.title+' | Listening Challenge | ERC Academy';
-    const panel=document.createElement('div'), title=document.createElement('strong'), type=document.createElement('p'), controls=document.createElement('div'), play=document.createElement('button'), slow=document.createElement('button'), stop=document.createElement('button'), status=document.createElement('p');
-    panel.className='lc-sim-player';title.textContent=moduleInfo.title;type.textContent='Simulación de escucha · English';controls.className='lc-sim-controls';
+    const panel=document.createElement('div'), controls=document.createElement('div'), play=document.createElement('button'), slow=document.createElement('button'), stop=document.createElement('button'), status=document.createElement('p');
+    panel.className='lc-sim-player';controls.className='lc-sim-controls';
+    const poster=document.createElement('button'), photo=document.createElement('img');
+    poster.type='button';poster.className='lc-video-preview lc-sim-preview';poster.setAttribute('aria-label','Reproducir audio: '+moduleInfo.title);
+    photo.src='../assets/listening/'+moduleId+'-cover.webp';photo.alt='';photo.width=1200;photo.height=800;photo.decoding='async';
+    poster.innerHTML='<span class="lc-poster-fallback" aria-hidden="true"><span>LISTENING PRACTICE</span><strong></strong></span><span class="lc-video-shade"></span><span class="lc-play" aria-hidden="true"><span>▶</span></span><span class="lc-poster-caption">Escuchar fragmento</span><span class="lc-video-duration">0:39</span>';
+    poster.querySelector('strong').textContent=moduleInfo.title;
+    poster.querySelector('.lc-poster-fallback').after(photo);
+    photo.addEventListener('error',()=>{photo.hidden=true;});
+    video.replaceChildren(poster);
     play.type=slow.type=stop.type='button';play.textContent='▶ Escuchar';slow.textContent='Escuchar lento';slow.className='secondary';stop.textContent='Detener';stop.className='secondary';stop.disabled=true;status.setAttribute('role','status');status.textContent='Escucha antes de responder.';
-    controls.append(play,slow,stop);panel.append(type,title,controls,status);video.replaceChildren(panel);replay.hidden=true;
+    controls.append(play,slow,stop);panel.append(controls,status);video.after(panel);replay.hidden=true;
     const transcript=document.createElement('details'), summary=document.createElement('summary'), text=document.createElement('p');transcript.className='lc-sim-transcript';summary.textContent='Ver texto (alternativa de lectura)';text.lang='en';text.textContent=moduleInfo.script;transcript.append(summary,text);$('lc-video-meta').after(transcript);
     const player=document.createElement('audio');
     player.src='../assets/listening/'+moduleId+'.mp3';
@@ -136,12 +144,13 @@
       player.play().catch(()=>{status.textContent='No se pudo reproducir el audio. Usa el texto como práctica alternativa.';});
       track('listening_simulation_play',{rate});
     }
-    play.addEventListener('click',()=>speak(1));slow.addEventListener('click',()=>speak(.8));
+    poster.addEventListener('click',()=>{if(!player.paused){player.pause();}else if(player.currentTime>0&&!player.ended){player.play().catch(()=>{status.textContent='No se pudo reproducir el audio.';});}else{speak(1);}});play.addEventListener('click',()=>speak(1));slow.addEventListener('click',()=>speak(.8));
     stop.addEventListener('click',()=>{player.pause();player.currentTime=0;status.textContent='Audio detenido.';});
-    player.addEventListener('play',()=>{stop.disabled=false;status.textContent='Reproduciendo en inglés…';});
-    player.addEventListener('pause',()=>{stop.disabled=true;if(!player.ended)status.textContent='Audio en pausa.';});
-    player.addEventListener('ended',()=>{stop.disabled=true;status.textContent='Audio completo. Puedes repetirlo.';track('listening_audio_completed');});
-    player.addEventListener('error',()=>{status.textContent='No se pudo cargar el audio. Abre el texto como alternativa.';play.disabled=true;slow.disabled=true;stop.disabled=true;});
+    const setPosterPlaying=playing=>{poster.querySelector('.lc-play>span').textContent=playing?'Ⅱ':'▶';poster.querySelector('.lc-poster-caption').textContent=playing?'Pausar audio':'Escuchar fragmento';poster.setAttribute('aria-label',(playing?'Pausar audio: ':'Reproducir audio: ')+moduleInfo.title);};
+    player.addEventListener('play',()=>{setPosterPlaying(true);stop.disabled=false;status.textContent='Reproduciendo en inglés…';});
+    player.addEventListener('pause',()=>{setPosterPlaying(false);stop.disabled=true;if(!player.ended)status.textContent='Audio en pausa.';});
+    player.addEventListener('ended',()=>{setPosterPlaying(false);stop.disabled=true;status.textContent='Audio completo. Puedes repetirlo.';track('listening_audio_completed');});
+    player.addEventListener('error',()=>{status.textContent='No se pudo cargar el audio. Abre el texto como alternativa.';poster.disabled=true;play.disabled=true;slow.disabled=true;stop.disabled=true;});
     transcript.addEventListener('toggle',()=>{if(transcript.open)track('listening_transcript_open')});
 
   }
