@@ -14,6 +14,7 @@
     if(a.href.startsWith('https://wa.me/'))track('whatsapp_click',{placement:place,program:a.dataset.program||'general'});
     if(a.href.startsWith('https://calendar.app.google/'))track('booking_click',{placement:place});
     if(a.dataset.program)track('select_item',{item:a.dataset.program});
+    if(['assessment_cta','goal_page_click','social_channel_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general'});
     const menu=a.closest('.mobile-nav');if(menu)menu.open=false;
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-nav[open]').forEach(x=>{x.open=false;x.querySelector('summary').focus()})});
@@ -42,3 +43,4 @@
   const programCards=document.querySelectorAll('[data-program-view]');
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){track('view_item',{item:entry.target.dataset.programView});observer.unobserve(entry.target)}})},{threshold:0.5});programCards.forEach(el=>observer.observe(el));}
 })();
+
