@@ -29,7 +29,7 @@
   function schedule() {
     stop();
     if (paused || hovering || focused || !visible || document.hidden) return;
-    timer = window.setTimeout(() => { show(current + 1); schedule(); }, 5000);
+    timer = window.setTimeout(() => { show(current + 1); schedule(); }, 3000);
   }
   dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); schedule(); }));
   pauseButton.addEventListener('click', () => { paused = !paused; updatePause(); schedule(); });
