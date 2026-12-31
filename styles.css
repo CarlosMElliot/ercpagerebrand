@@ -252,15 +252,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 .hero-stack-pause:focus-visible{position:absolute;right:8px;background:#fff;z-index:3}
 
 /* Course covers and navigable learning journeys — ERC navy, gold, warm white. */
-.course-cover{margin:0;overflow:hidden;background:#f3f0e8;aspect-ratio:764/337;min-width:0}
-.course-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
-.course-preview>.course-cover{aspect-ratio:764/337}
-.course-preview:hover>.course-cover img{transform:scale(1.035)}
-.catalog-entry>.course-cover{border:1px solid #d8e0e7;border-radius:8px;position:sticky;top:115px;aspect-ratio:16/10}
-.catalog-entry>.course-cover img{object-fit:cover}
 .course-journey-overview{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:stretch;gap:0;margin:0 0 28px;overflow:hidden;border-radius:8px;border:1px solid #d8e0e7;background:#fff}
-.course-journey-overview>.course-cover{aspect-ratio:auto;min-height:260px}
-.course-journey-overview>.course-cover img{height:100%;object-fit:cover}
 .course-journey-map{padding:24px 28px;min-width:0}
 .course-journey-map h2{margin:0 0 16px;color:var(--navy);font-size:clamp(20px,2.2vw,27px);line-height:1.15}
 .course-journey-map ol{list-style:none;padding:0;margin:0;position:relative}
@@ -277,5 +269,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 .course-journey-map li a:focus-visible{outline:2px solid #103b70;outline-offset:3px;border-radius:3px}
 .vertical-timeline li[id]{scroll-margin-top:120px}
 .vertical-timeline li[id]:target h3{color:#8c6513}
-@media(max-width:760px){.catalog-entry>.course-cover{position:static;aspect-ratio:764/337}.course-journey-overview{grid-template-columns:1fr}.course-journey-overview>.course-cover{min-height:0;aspect-ratio:764/337}.course-journey-map{padding:20px}.vertical-timeline li[id]{scroll-margin-top:90px}}
-@media(prefers-reduced-motion:reduce){.course-cover img{transition:none!important}.course-preview:hover>.course-cover img{transform:none}}
+@media(max-width:760px){.course-journey-overview{grid-template-columns:1fr}.course-journey-map{padding:20px}.vertical-timeline li[id]{scroll-margin-top:90px}}
+
+.course-journey-overview>.lesson-art{height:auto;min-height:260px;width:100%;align-self:stretch;border-radius:0;margin:0}.course-journey-overview>.lesson-art .memory-card{max-width:130px;height:112px}@media(max-width:760px){.course-journey-overview>.lesson-art{min-height:190px;height:220px}.course-journey-overview>.lesson-art .memory-card{height:90px}}
