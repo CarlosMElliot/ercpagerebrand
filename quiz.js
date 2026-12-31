@@ -117,34 +117,33 @@
     $('lc-time').textContent=moduleInfo.duration;
     $('lc-current-module').textContent=moduleInfo.label+' · Audio simulado';
     $('lc-video-heading').textContent='Escucha el escenario';
-    $('lc-listen-tip').textContent='Escucha primero a velocidad normal. Repite si lo necesitas. Si el navegador no puede reproducir la voz en inglés, abre el texto y usa el reto como práctica de lectura.';
-    $('lc-disclaimer').textContent='Escenario original de ERC · voz sintetizada por tu dispositivo, no una grabación real. El resultado refleja tus respuestas a este reto y no certifica tu nivel ni que hayas escuchado el audio.';
-    $('lc-video-meta').textContent='Material original ERC · voz del dispositivo';
+    $('lc-listen-tip').textContent='Escucha primero a velocidad normal. Repite si lo necesitas. Si el audio no carga, abre el texto y usa el reto como práctica de lectura.';
+    $('lc-disclaimer').textContent='Escenario original de ERC · narración generada con IA, no una grabación real. El resultado refleja tus respuestas a este reto y no certifica tu nivel ni que hayas escuchado el audio.';
+    $('lc-video-meta').textContent='Material original ERC · narración generada con IA';
     document.title=moduleInfo.title+' | Listening Challenge | ERC Academy';
     const panel=document.createElement('div'), title=document.createElement('strong'), type=document.createElement('p'), controls=document.createElement('div'), play=document.createElement('button'), slow=document.createElement('button'), stop=document.createElement('button'), status=document.createElement('p');
     panel.className='lc-sim-player';title.textContent=moduleInfo.title;type.textContent='Simulación de escucha · English';controls.className='lc-sim-controls';
     play.type=slow.type=stop.type='button';play.textContent='▶ Escuchar';slow.textContent='Escuchar lento';slow.className='secondary';stop.textContent='Detener';stop.className='secondary';stop.disabled=true;status.setAttribute('role','status');status.textContent='Escucha antes de responder.';
     controls.append(play,slow,stop);panel.append(type,title,controls,status);video.replaceChildren(panel);replay.hidden=true;
     const transcript=document.createElement('details'), summary=document.createElement('summary'), text=document.createElement('p');transcript.className='lc-sim-transcript';summary.textContent='Ver texto (alternativa de lectura)';text.lang='en';text.textContent=moduleInfo.script;transcript.append(summary,text);$('lc-video-meta').after(transcript);
-    const available='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-    let active=null;
+    const player=document.createElement('audio');
+    player.src='../assets/listening/'+moduleId+'.mp3';
+    player.controls=true;player.preload='metadata';player.className='lc-sim-audio';
+    player.setAttribute('aria-label','Audio del escenario '+moduleInfo.title);
+    controls.after(player);
     function speak(rate) {
-      if(!available)return;
-      window.speechSynthesis.cancel();
-      const utterance=new SpeechSynthesisUtterance(moduleInfo.script);
-      utterance.lang='en-US';utterance.rate=rate;
-      const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang?.startsWith('en'));
-      if(voice)utterance.voice=voice;
-      active=utterance;stop.disabled=false;status.textContent='Preparando audio…';
-      utterance.onstart=()=>{if(active===utterance)status.textContent='Reproduciendo en inglés…'};
-      utterance.onend=()=>{if(active===utterance){status.textContent='Audio completo. Puedes repetirlo.';stop.disabled=true;active=null;}};
-      utterance.onerror=()=>{if(active===utterance){status.textContent='No se pudo reproducir la voz. Usa el texto como práctica alternativa.';stop.disabled=true;active=null;}};
-      window.speechSynthesis.speak(utterance);track('listening_simulation_play',{rate});
+      player.currentTime=0;player.playbackRate=rate;
+      player.play().catch(()=>{status.textContent='No se pudo reproducir el audio. Usa el texto como práctica alternativa.';});
+      track('listening_simulation_play',{rate});
     }
-    play.addEventListener('click',()=>speak(1));slow.addEventListener('click',()=>speak(.8));stop.addEventListener('click',()=>{active=null;window.speechSynthesis.cancel();stop.disabled=true;status.textContent='Audio detenido.'});
+    play.addEventListener('click',()=>speak(1));slow.addEventListener('click',()=>speak(.8));
+    stop.addEventListener('click',()=>{player.pause();player.currentTime=0;status.textContent='Audio detenido.';});
+    player.addEventListener('play',()=>{stop.disabled=false;status.textContent='Reproduciendo en inglés…';});
+    player.addEventListener('pause',()=>{stop.disabled=true;if(!player.ended)status.textContent='Audio en pausa.';});
+    player.addEventListener('ended',()=>{stop.disabled=true;status.textContent='Audio completo. Puedes repetirlo.';track('listening_audio_completed');});
+    player.addEventListener('error',()=>{status.textContent='No se pudo cargar el audio. Abre el texto como alternativa.';play.disabled=true;slow.disabled=true;stop.disabled=true;});
     transcript.addEventListener('toggle',()=>{if(transcript.open)track('listening_transcript_open')});
-    if(!available){play.disabled=true;slow.disabled=true;status.textContent='La voz en inglés no está disponible en este navegador. Abre el texto.';}
-    window.addEventListener('pagehide',()=>{if(available)window.speechSynthesis.cancel()});
+
   }
   setupSimulation();
   progress.setAttribute('aria-valuemax', String(q.length));
