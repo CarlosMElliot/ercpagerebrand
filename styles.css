@@ -223,3 +223,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 .classroom-dialog p{margin:12px 0 0;font-size:13px;color:#526170}
 @media(max-width:760px){.classroom-showcase{grid-template-columns:1fr;gap:14px}.classroom-nav{grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d5d8d7}.classroom-choice{padding:12px 10px;min-height:52px;font-size:14px;line-height:1.25}.classroom-choice:nth-child(odd){border-right:1px solid #d5d8d7}.classroom-choice:nth-last-child(-n+2){border-bottom:0}.classroom-caption{display:block;padding:19px}.classroom-source{display:block;max-width:none;margin-top:15px}.classroom-photo{aspect-ratio:16/10}.classroom-expand{bottom:7px;right:7px;font-size:12px;padding:7px 9px}.classroom-actions .btn{flex:1}.classroom-dialog{padding:12px}}
 @media(prefers-reduced-motion:reduce){.classroom-choice{transition:none}}
+
+/* Authentic classroom hero: no browser chrome or dark letterboxing. */
+.story-hero-visual .hero-classroom-photo{aspect-ratio:auto;background:#fff;padding:12px;overflow:hidden}
+.story-hero-visual .hero-classroom-photo img{width:100%;height:auto;display:block;aspect-ratio:790/535;object-fit:contain;object-position:center;transform:none;border-radius:8px}
+@media(max-width:760px){.story-hero-visual .hero-classroom-photo{padding:8px}}
