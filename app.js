@@ -1,3 +1,9 @@
+/* Default Vercel alias fallback: production redirects are configured in vercel.json. */
+if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.hostname)) {
+  const robots=document.querySelector('meta[name="robots"]');
+  if(robots) robots.content='noindex,follow';
+  location.replace('https://ercacademynic.com'+location.pathname+location.search+location.hash);
+}
 /* ERC logo refresh animation. No additional dependencies or network requests. */
 (() => {
   const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
