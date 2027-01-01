@@ -66,8 +66,10 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     window.gtag('config',analyticsId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,erc_environment:environment});
     const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(analyticsId);document.head.append(script);
   }
-  function preferences(){
+  let preferencesOpener=null;
+  function preferences(event){
     if(!eligible)return;
+    preferencesOpener=event?.currentTarget||null;
     let panel=document.getElementById('erc-measurement');
     if(!panel){
       panel=document.createElement('aside');panel.id='erc-measurement';panel.className='erc-measurement';panel.setAttribute('aria-label','Preferencias de medición');
@@ -78,7 +80,14 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
         choice=button.dataset.choice;try{localStorage.setItem(storageKey,choice)}catch{}
         if(choice==='accept'){window['ga-disable-'+analyticsId]=false;if(loaded)window.gtag('consent','update',{analytics_storage:'granted'});activate();}
         else{if(loaded)window.gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-'+analyticsId]=true;}
-        panel.hidden=true;document.getElementById('erc-measurement-settings')?.focus();
+        panel.hidden=true;
+        // Restore focus only to the actual opener, without scrolling to the footer.
+        if(preferencesOpener?.isConnected)preferencesOpener.focus({preventScroll:true});
+        else if(e.detail===0){
+          const main=document.querySelector('main');
+          if(main){if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');main.focus({preventScroll:true});}
+        }else button.blur();
+        preferencesOpener=null;
       });
     }
     panel.hidden=false;

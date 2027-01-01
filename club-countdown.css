@@ -1,0 +1,17 @@
+/* Compact, date-based promotion; secondary to the free-class CTA. */
+.erc-club-clock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;margin-top:22px;padding:13px 14px 12px;background:#f6f3e9;border:1px solid #e2dccb;border-left:3px solid #cda43d;border-radius:5px;color:#073b78}
+.erc-club-clock-copy{min-width:0;display:grid;gap:2px;line-height:1.35}
+.erc-club-clock-copy strong{font-size:14px;font-weight:750}
+.erc-club-clock-copy span{font-size:12px;color:#4e5e70}
+.erc-club-clock-digits{display:grid;grid-template-columns:repeat(4,minmax(34px,1fr));gap:8px;text-align:center;align-items:center;min-width:0}
+.erc-club-clock-digits[hidden]{display:none!important}
+.erc-club-clock-digits div{display:grid;gap:3px;line-height:1}
+.erc-club-clock-digits b{font-size:clamp(19px,2.2vw,25px);font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#073b78}
+.erc-club-clock-digits small{font-size:10px;color:#4e5e70}
+.erc-club-clock-link{grid-column:1/-1;width:fit-content;font-size:13px;font-weight:700;color:#073b78;text-decoration:underline;text-underline-offset:3px}
+.erc-club-clock-link:hover{color:#1b5798}
+.erc-club-clock-strip{grid-template-columns:1fr;margin:0;padding:3px 24px 3px 0;background:none;border:0;border-right:1px solid #bdb49c;border-radius:0;gap:9px}
+.erc-club-clock-strip .erc-club-clock-digits{gap:12px}
+@media(max-width:1050px){.erc-club-clock:not(.erc-club-clock-strip){grid-template-columns:1fr}.erc-club-clock:not(.erc-club-clock-strip) .erc-club-clock-digits{justify-self:start;min-width:180px;gap:12px}}
+@media(max-width:760px){.erc-club-clock{margin-top:16px;gap:10px;padding:12px}.erc-club-clock:not(.erc-club-clock-strip){grid-template-columns:minmax(0,1fr) auto}.erc-club-clock:not(.erc-club-clock-strip) .erc-club-clock-digits{min-width:0;gap:6px;justify-self:end}.erc-club-clock-digits{grid-template-columns:repeat(4,minmax(29px,1fr))}.erc-club-clock-strip{margin:0;padding:0 12px 0 0}.erc-club-clock-strip .erc-club-clock-digits{gap:5px}}
+@media(max-width:420px){.erc-club-clock:not(.erc-club-clock-strip){grid-template-columns:1fr}.erc-club-clock:not(.erc-club-clock-strip) .erc-club-clock-digits{justify-self:start;min-width:175px;gap:10px}.erc-club-clock-strip{grid-column:1/-1;border-right:0;padding:0 0 8px;border-bottom:1px solid #bdb49c}.erc-club-clock-strip .erc-club-clock-digits{justify-self:start;min-width:175px}.cc-enroll-grid:has(.erc-club-clock-strip){grid-template-columns:1fr}}
