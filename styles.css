@@ -652,3 +652,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   .story-home .book-spotlight-copy .btn{white-space:normal;text-align:center;justify-content:center}
   html{scroll-padding-top:66px;scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 }
+
+/* Compact phone header: one-line enrollment strip and 44px menu target. */
+@media(max-width:760px){
+  .erc-club-announcement{padding:0 9px;line-height:1.2;border-bottom:1px solid #d0ac52}
+  .erc-club-announcement .erc-club-announcement-inner{
+    display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;
+    gap:6px;min-height:36px;width:100%;max-width:480px;
+  }
+  .erc-club-announcement .erc-club-announcement-copy{
+    flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;gap:0;font-size:11px;
+  }
+  .erc-club-announcement .erc-club-announcement-copy>span{display:none}
+  .erc-club-announcement .erc-club-announcement-timer{flex:none;gap:4px}
+  .erc-club-announcement .erc-club-announcement-timer>span{gap:1px}
+  .erc-club-announcement .erc-club-announcement-timer b{font-size:13px}
+  .erc-club-announcement .erc-club-announcement-timer small{font-size:10px}
+  .erc-club-announcement .erc-club-announcement-inner>a{
+    display:flex;align-items:center;gap:3px;min-height:36px;
+    font-size:11px;white-space:nowrap;text-underline-offset:2px;
+  }
+  header.nav .nav-inner{min-height:52px;padding-block:3px;gap:8px}
+  header.nav .brand:before{width:31px;height:31px}
+  header.nav .erc-mobile-nav>summary{width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+  header.nav .erc-mobile-nav .erc-mobile-menu{top:calc(100% + 5px)}
+}
+@media(max-width:340px){
+  .erc-club-announcement .erc-club-announcement-inner{gap:4px}
+  .erc-club-announcement .erc-club-announcement-copy,
+  .erc-club-announcement .erc-club-announcement-inner>a{font-size:10px}
+  .erc-club-announcement .erc-club-announcement-timer{gap:3px}
+  .erc-club-announcement .erc-club-announcement-timer b{font-size:12px}
+}
