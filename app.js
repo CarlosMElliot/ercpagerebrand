@@ -481,3 +481,29 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     try{const url=new URL(a.href,location.href);if(url.origin===location.origin&&url.pathname===location.pathname)openPlan(url.hash)}catch{}
   });
 })();
+
+/* Mobile catalog: preserve full course information without five long benefit blocks. */
+(() => {
+  const catalog=document.querySelector('main .catalog');
+  if(!catalog||!window.matchMedia)return;
+  const media=window.matchMedia('(max-width:760px)');
+  const folded=[];
+  function sync(){
+    if(media.matches){
+      if(folded.length)return;
+      catalog.querySelectorAll('.catalog-entry .catalog-benefits').forEach(node=>{
+        const details=document.createElement('details');
+        details.className='erc-mobile-fold erc-mobile-catalog-fold';
+        const summary=document.createElement('summary');
+        summary.textContent='Lo que trabajarás y para quién';
+        const body=document.createElement('div');
+        body.className='erc-mobile-fold-body';
+        details.append(summary,body);node.before(details);body.append(node);
+        folded.push({details,node});
+      });
+    }else{
+      folded.splice(0).forEach(({details,node})=>{details.before(node);details.remove()});
+    }
+  }
+  sync();media.addEventListener?.('change',sync);
+})();
