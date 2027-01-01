@@ -184,7 +184,7 @@ textarea:focus{outline:none; background:#FFFEF9;}
 /* ---------- RESULTS SCREEN ---------- */
 #screen-results{align-items:center; padding:50px 20px; justify-content:flex-start;}
 .results-card{width:100%; max-width:720px; background:var(--white); border:1px solid var(--line); border-radius:4px; padding:40px 44px 34px;}
-.results-card h1{font-family:'Source Serif 4',serif; font-size:27px; margin:6px 0 4px;}
+.results-card h2{font-family:'Source Serif 4',serif; font-size:27px; margin:6px 0 4px;}
 .results-meta{font-size:13px; color:var(--text-soft); margin-bottom:26px;}
 .results-section{margin-bottom:22px;}
 .results-section h3{font-size:13px; text-transform:none; color:var(--ink); margin:0 0 6px; font-weight:600;}
