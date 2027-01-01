@@ -507,3 +507,16 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
   }
   sync();media.addEventListener?.('change',sync);
 })();
+
+/* Avoid a long stack of simultaneously expanded FAQs on phones. */
+(() => {
+  if(!window.matchMedia)return;
+  const phone=window.matchMedia('(max-width:760px)');
+  document.addEventListener('toggle',event=>{
+    const item=event.target;
+    if(!phone.matches||!(item instanceof HTMLDetailsElement)||!item.open)return;
+    const list=item.closest('#preguntas .faq, .cc-faq-list');
+    if(!list)return;
+    list.querySelectorAll('details[open]').forEach(other=>{if(other!==item)other.open=false});
+  },true);
+})();
