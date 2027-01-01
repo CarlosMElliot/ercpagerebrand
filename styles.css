@@ -1226,3 +1226,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   .story-home #pricing .card .program-actions{gap:3px}
   .story-home #experimenta .actions>a.text-link{display:flex;align-items:center;justify-content:center;font-size:13px;min-height:44px;margin:0}
 }
+
+/* ERC mobile usability follow-up: prioritize the active task, not sales prompts. */
+@media(max-width:760px){
+  body:is(.listening-challenge):has(.mobile-bar) .mobile-bar,
+  body:has(main .assessment-main,main.cs-guide,main .booking-guide) .mobile-bar{display:none!important}
+  body:is(.listening-challenge):has(.mobile-bar) .footer,
+  body:has(main .assessment-main,main.cs-guide,main .booking-guide) .footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  body:is(.listening-challenge):has(.mobile-bar) .erc-measurement,
+  body:has(main .assessment-main,main.cs-guide,main .booking-guide) .erc-measurement{bottom:calc(10px + env(safe-area-inset-bottom))}
+  main .assessment-app .assessment-form fieldset{min-width:0}
+  main .assessment-app .assessment-option span{overflow-wrap:anywhere}
+  main .assessment-app .assessment-actions .btn.outline{background:transparent;color:#0b3768;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+  main .assessment-app .assessment-actions .text-link{display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center}
+  main .erc-booking-policy{line-height:1.5;border-left:3px solid #cda43d;padding-left:10px}
+  .story-home .method-caveat a{text-decoration:underline;text-underline-offset:3px}
+  body.club-page main .cc-steps li>span{color:#684a11}
+  .erc-practice-fold{margin-top:12px}
+  .erc-practice-fold>.erc-mobile-fold-body{padding:12px 0 0}
+  main.cs-guide .cs-jump nav{scroll-padding-inline:8px}
+  body.book-detail main .book-reader-heading>.btn{width:100%;justify-content:center;min-height:46px}
+  body.book-detail main .book-reader-help{font-size:14px}
+}
+@media(max-width:760px){
+  .nav .brand:before,.footer .brand:before{background-image:url(assets/icon-mobile.webp)}
+}

@@ -24,7 +24,7 @@
       "permanent": true
     },
     {
-      "source": "/libros/fixing-my-voice",
+      "source": "/libros/fixing-my-voice/:path*",
       "destination": "/libros/",
       "permanent": true
     }

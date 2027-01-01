@@ -520,3 +520,41 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     list.querySelectorAll('details[open]').forEach(other=>{if(other!==item)other.open=false});
   },true);
 })();
+
+/* Mobile practice journey: reveal supporting material only on demand. */
+(() => {
+  if(!window.matchMedia)return;
+  const media=window.matchMedia('(max-width:760px)');
+  const entries=[
+    ['main.cs-guide #datos .cs-data-grid','Abrir alfabeto y dictado'],
+    ['main.cs-guide #glosario .cs-glossary','Buscar términos del call center'],
+    ['body.method-page main .md-real-grid','Ver ejemplos de sesiones reales'],
+    ['body.method-page main #evidencia','Consultar fundamentos del método']
+  ];
+  const folds=[];
+  function reveal(hash){
+    if(!hash)return;
+    let target;try{target=document.getElementById(decodeURIComponent(hash.slice(1)))}catch{return}
+    if(!target)return;
+    folds.forEach(({details,node})=>{if(node===target||node.contains(target)||target.contains(node))details.open=true});
+  }
+  function sync(){
+    if(media.matches){
+      if(folds.length)return;
+      entries.forEach(([selector,label])=>{
+        const node=document.querySelector(selector);if(!node)return;
+        const details=document.createElement('details');details.className='erc-mobile-fold erc-practice-fold';
+        const summary=document.createElement('summary');summary.textContent=label;
+        const inner=document.createElement('div');inner.className='erc-mobile-fold-body';
+        details.append(summary,inner);node.before(details);inner.append(node);folds.push({details,node});
+      });
+      reveal(location.hash);
+    }else folds.splice(0).reverse().forEach(({details,node})=>{details.before(node);details.remove()});
+  }
+  sync();media.addEventListener?.('change',sync);
+  window.addEventListener('hashchange',()=>reveal(location.hash));
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');if(!a)return;
+    try{const url=new URL(a.href,location.href);if(url.origin===location.origin&&url.pathname===location.pathname)reveal(url.hash)}catch{}
+  });
+})();

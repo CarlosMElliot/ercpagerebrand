@@ -1,5 +1,7 @@
 (() => {
-  const links=[...document.querySelectorAll('a[data-reel-open]')];if(!links.length||!('HTMLDialogElement' in window))return;
+  const links=[...document.querySelectorAll('a[data-reel-open]')];
+  links.forEach(a=>{const duration=a.querySelector('.erc-reel-time')?.textContent.trim();if(duration)a.setAttribute('aria-label', 'Reproducir '+(a.dataset.title||'microlección ERC')+' · '+duration)});
+  if(!links.length||!('HTMLDialogElement' in window))return;
   let dialog,video,heading,description,course,booking,error,opener,current,placement,maxProgress=0,started=false;
   const track=(event,extra={})=>window.ercTrack?.(event,{video_id:current||'',placement:placement||location.pathname,...extra});
   function build(){
