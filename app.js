@@ -150,9 +150,21 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
       const msg='Hola ERC Academy, me interesa '+goal+'. ¿Me pueden orientar sobre horarios y opciones de estudio?';
       wa.href='https://wa.me/'+cfg.phone+'?text='+encodeURIComponent(msg);
       wa.dataset.program=goal;
-      email.href='mailto:'+cfg.email+'?subject='+encodeURIComponent('Consulta ERC Academy: '+goal)+'&body='+encodeURIComponent(msg);
+      const recipient=cfg.email||'erc.academianic@gmail.com', subject='Consulta ERC Academy: '+goal;
+      email.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);
+      const gmail=document.querySelector('#lead-gmail'),outlook=document.querySelector('#lead-outlook');
+      if(gmail)gmail.href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body:msg});
+      if(outlook)outlook.href='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:recipient,subject,body:msg});
     };
     intent.addEventListener('change',()=>{update();track('lead_intent_select',{program:intent.value,placement:'contact_intent'})});update();
+    const copy=document.querySelector('#lead-copy-email'),address=document.querySelector('#lead-email-address'),status=document.querySelector('#lead-copy-status');
+    if(copy&&address&&status){copy.addEventListener('click',async()=>{
+      address.focus({preventScroll:true});address.select();
+      try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(address.value);status.textContent='Correo copiado.';copy.focus({preventScroll:true});}
+      catch{status.textContent='Correo seleccionado. Cópialo con Ctrl+C o mantén pulsado en tu teléfono.';}
+    });}
+    const options=document.querySelector('#lead-email-options');
+    if(options)options.addEventListener('toggle',()=>{if(options.open)track('email_options_open',{placement:'contact_intent',program:intent.value})});
   }
   const programCards=document.querySelectorAll('[data-program-view]');
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){track('view_item',{item:entry.target.dataset.programView});observer.unobserve(entry.target)}})},{threshold:0.5});programCards.forEach(el=>observer.observe(el));}
