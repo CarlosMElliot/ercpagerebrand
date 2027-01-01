@@ -122,7 +122,26 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     if(['assessment_cta','goal_page_click','social_channel_click','email_inquiry_click','classroom_course_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general'});
     const menu=a.closest('.mobile-nav');if(menu)menu.open=false;
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-nav[open]').forEach(x=>{x.open=false;x.querySelector('summary').focus()})});
+  // Native disclosure menus: one open group per navigation, click-away and Escape.
+  const dropdowns=[...document.querySelectorAll('.erc-nav-dropdown')];
+  dropdowns.forEach(menu=>menu.addEventListener('toggle',()=>{
+    if(!menu.open)return;
+    dropdowns.forEach(other=>{if(other!==menu&&other.closest('nav')===menu.closest('nav'))other.open=false;});
+  }));
+  document.addEventListener('click',e=>{
+    dropdowns.forEach(menu=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a[href]')))menu.open=false;});
+    const mobile=document.querySelector('.erc-mobile-nav[open]');
+    if(mobile&&!mobile.contains(e.target))mobile.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    const active=document.activeElement;
+    const group=active?.closest('.erc-nav-dropdown[open]');
+    if(group){group.open=false;group.querySelector('summary').focus({preventScroll:true});return;}
+    const mobile=document.querySelector('.mobile-nav[open]');
+    if(mobile){mobile.open=false;mobile.querySelector('summary').focus({preventScroll:true});}
+    dropdowns.forEach(menu=>{if(menu.open){menu.open=false;menu.querySelector('summary').focus({preventScroll:true});}});
+  });
   const intent=document.querySelector('#lead-goal');
   if(intent){
     const wa=document.querySelector('#lead-whatsapp'),email=document.querySelector('#lead-email');
