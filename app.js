@@ -140,6 +140,30 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
 })();
 
 
+/* Sitewide Conversation Club announcement. The planned date has no confirmed class time. */
+(() => {
+  const target = Date.parse('2027-01-04T00:00:00-06:00');
+  const nav = document.querySelector('header.nav');
+  const expire = () => document.querySelectorAll('[data-club-expiry]').forEach(el => {el.textContent = el.dataset.clubExpiry;});
+  if(Date.now() >= target){expire();return;}
+  if(!nav || document.querySelector('.erc-club-announcement'))return;
+  const bar = document.createElement('aside');
+  bar.className = 'erc-club-announcement';
+  bar.setAttribute('aria-label','Próximo Conversation Club');
+  bar.innerHTML = '<div class="erc-club-announcement-inner"><div class="erc-club-announcement-copy"><strong>Conversation Club</strong><span>4 de enero · Inicio previsto</span></div><div class="erc-club-announcement-timer" role="timer" aria-live="off" aria-label="Tiempo hasta el 4 de enero, hora de Nicaragua"><span><b data-unit="days">00</b> <small>d</small></span><span><b data-unit="hours">00</b> <small>h</small></span><span><b data-unit="minutes">00</b> <small>m</small></span><span><b data-unit="seconds">00</b> <small>s</small></span></div><a href="/conversation-club/#proximo-inicio" data-program="conversation_club" data-placement="announcement_bar">Consulta tu inscripción <span aria-hidden="true">↗</span></a></div>';
+  const units = Object.fromEntries([...bar.querySelectorAll('[data-unit]')].map(el => [el.dataset.unit,el]));
+  let interval;
+  const tick = () => {
+    const remaining = Math.max(0,Math.ceil((target-Date.now())/1000));
+    if(!remaining){bar.remove();expire();clearInterval(interval);document.removeEventListener('visibilitychange',onVisibility);return false;}
+    const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};
+    for(const [unit,value] of Object.entries(values))units[unit].textContent=String(value).padStart(2,'0');
+    return true;
+  };
+  const onVisibility=()=>{if(!document.hidden)tick();};
+  if(tick()){nav.before(bar);interval=setInterval(tick,1000);document.addEventListener('visibilitychange',onVisibility);}
+})();
+
 /* ERC motion: one-shot entrances and light interaction feedback. No scroll locking. */
 (() => {
   const main=document.querySelector('main');

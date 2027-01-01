@@ -407,3 +407,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 .erc-measurement{position:fixed;z-index:1000;bottom:18px;right:18px;width:min(380px,calc(100vw - 36px));padding:16px 18px;background:#fff;color:#14283c;border:1px solid #dce1e5;border-left:4px solid #cda43d;box-shadow:0 6px 30px #07182726;border-radius:8px}
 .erc-measurement[hidden]{display:none!important}.erc-measurement strong{color:#073b78}.erc-measurement p{font-size:.88rem;margin:5px 0 12px;line-height:1.4}.erc-measurement-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.erc-measurement-actions a{font-size:.82rem;color:#073b78}.erc-measurement-settings{font:inherit;font-size:.83rem;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;align-self:end;justify-self:start;text-align:left;padding:5px 0}
 @media(max-width:760px){.booking-guide-grid{grid-template-columns:1fr;gap:30px}.erc-measurement{bottom:77px;right:10px;width:calc(100vw - 20px);padding:12px 14px}.hero-enrollment{margin:12px 0 8px}}
+
+/* Time-limited announcement sits above, rather than inside, the sticky navigation. */
+.erc-club-announcement{background:#073b78;color:#fff;padding:8px 18px;border-bottom:1px solid #d0ac52;font-size:13px;line-height:1.35}
+.erc-club-announcement-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,32px);max-width:1200px;margin:auto}
+.erc-club-announcement-copy{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.erc-club-announcement-copy strong{font-weight:750;color:#fff}
+.erc-club-announcement-copy>span{color:#dce7f3;font-size:12px}
+.erc-club-announcement-timer{display:flex;align-items:center;justify-content:center;gap:10px;color:#f2cf75;white-space:nowrap;font-variant-numeric:tabular-nums}
+.erc-club-announcement-timer>span{display:inline-flex;align-items:baseline;gap:3px}
+.erc-club-announcement-timer b{font-size:17px;font-weight:750}
+.erc-club-announcement-timer small{font-size:11px;color:#f2cf75}
+.erc-club-announcement a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.erc-club-announcement a:hover,.erc-club-announcement a:focus-visible{color:#f2cf75}
+@media(max-width:680px){.erc-club-announcement{padding:7px 12px;font-size:12px}.erc-club-announcement-inner{flex-wrap:wrap;gap:5px 14px}.erc-club-announcement-copy{flex-basis:100%;justify-content:center;gap:7px}.erc-club-announcement-copy>span{font-size:11px}.erc-club-announcement-timer{gap:7px}.erc-club-announcement-timer b{font-size:16px}}
