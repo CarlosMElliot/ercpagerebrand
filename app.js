@@ -8,7 +8,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
 (() => {
   const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
   const isRefresh=navigation ? navigation.type==='reload' : window.performance?.navigation?.type===1;
-  if(!isRefresh || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !document.body) return;
+  if(!isRefresh || window.matchMedia?.('(max-width:760px)').matches || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !document.body) return;
   if(document.getElementById('erc-refresh-loader')) return;
   const style=document.createElement('style');
   style.textContent=`
@@ -205,7 +205,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
   if(preference.matches) return;
   const active=new Set(), seen=new WeakSet(), feedback=new WeakMap();
   const animate=(el,options={})=>{
-    if(preference.matches || document.hidden || !el.getClientRects().length) return;
+    if(preference.matches || window.matchMedia('(max-width:760px)').matches || document.hidden || !el.getClientRects().length) return;
     const {delay=0, distance=16, duration=500, type='up'}=options;
     const keyframes=type==='visual'
       ? [{opacity:.78,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}]
@@ -291,4 +291,82 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     });
   });
   preference.addEventListener?.('change',e=>{if(e.matches){observer.disconnect();active.forEach(a=>a.cancel());active.clear()}});
+})();
+
+/* Mobile homepage reading order and progressive disclosures. No desktop DOM changes. */
+(() => {
+  const main=document.querySelector('main.story-home');
+  if(!main || !window.matchMedia) return;
+  const media=window.matchMedia('(max-width:760px)');
+  const originalOrder=Array.from(main.children);
+  const folds=[];
+  let mounted=false;
+  function fold(nodes,label,section=null){
+    nodes=Array.from(nodes).filter(Boolean);
+    if(!nodes.length || nodes.some(n=>n.parentNode!==nodes[0].parentNode))return;
+    const details=document.createElement('details');
+    details.className='erc-mobile-fold';
+    const summary=document.createElement('summary');
+    summary.textContent=label;
+    const body=document.createElement('div');
+    body.className='erc-mobile-fold-body';
+    details.append(summary,body);
+    nodes[0].before(details);
+    nodes.forEach(n=>body.append(n));
+    if(section)section.classList.add('erc-mobile-section-fold');
+    folds.push({details,nodes,section});
+  }
+  function reveal(hash){
+    if(!mounted||!hash||hash==='#')return;
+    let id;
+    try{id=decodeURIComponent(hash.slice(1))}catch{return;}
+    const target=document.getElementById(id);
+    if(!target||!main.contains(target))return;
+    for(let el=target;el&&el!==main;el=el.parentElement){
+      if(el.matches('details.erc-mobile-fold'))el.open=true;
+      if(el.classList.contains('erc-mobile-section-fold')){
+        const nested=el.querySelector(':scope > details.erc-mobile-fold');
+        if(nested)nested.open=true;
+      }
+    }
+  }
+  function mount(){
+    if(mounted)return;
+    mounted=true;
+    const ids=['inicio','comunidad-internacional','tipos-cursos','pricing','evaluacion','experimenta','testimonials','punto-de-partida','objetivos','about','en-clase','videos-erc','explora-erc','preguntas','contact'];
+    const band=main.querySelector(':scope > .story-band');
+    const byId=id=>document.getElementById(id);
+    // Existing nodes are moved, not copied. Keep source links, listeners and IDs.
+    ids.forEach(id=>{const el=byId(id);if(el&&el.parentNode===main){main.append(el);if(id==='inicio'&&band)main.append(band)}});
+    [['punto-de-partida','Por qué cuesta responder en inglés'],['objetivos','Inglés para el trabajo y la vida diaria'],['about','Conoce el método ERC'],['en-clase','Ver sesiones reales de ERC']].forEach(([id,label])=>{
+      const el=byId(id);
+      if(el)fold(Array.from(el.children),label,el);
+    });
+    fold([byId('course-finder')],'Ayúdame a elegir mi curso');
+    fold([byId('plan-finder')],'Ayúdame a elegir mi modalidad');
+    main.querySelectorAll('#pricing .cards > .card').forEach(card=>{
+      fold(Array.from(card.children).filter(n=>n.matches('p,ul')),'Qué incluye el plan');
+    });
+    reveal(location.hash);
+  }
+  function restore(){
+    if(!mounted)return;
+    // Unwrap first, then restore exact original section order.
+    folds.splice(0).reverse().forEach(({details,nodes,section})=>{
+      details.before(...nodes);details.remove();
+      if(section)section.classList.remove('erc-mobile-section-fold');
+    });
+    originalOrder.forEach(node=>main.append(node));
+    mounted=false;
+  }
+  const sync=()=>media.matches?mount():restore();
+  sync();
+  media.addEventListener?.('change',sync);
+  window.addEventListener('hashchange',()=>reveal(location.hash));
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||!mounted)return;
+    let url;try{url=new URL(a.href,location.href)}catch{return;}
+    if(url.origin===location.origin&&url.pathname===location.pathname&&url.hash)reveal(url.hash);
+  });
 })();
