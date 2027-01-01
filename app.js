@@ -81,3 +81,99 @@
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){track('view_item',{item:entry.target.dataset.programView});observer.unobserve(entry.target)}})},{threshold:0.5});programCards.forEach(el=>observer.observe(el));}
 })();
 
+
+/* ERC motion: one-shot entrances and light interaction feedback. No scroll locking. */
+(() => {
+  const main=document.querySelector('main');
+  if(!main || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(preference.matches) return;
+  const active=new Set(), seen=new WeakSet(), feedback=new WeakMap();
+  const animate=(el,options={})=>{
+    if(preference.matches || document.hidden || !el.getClientRects().length) return;
+    const {delay=0, distance=16, duration=500, type='up'}=options;
+    const keyframes=type==='visual'
+      ? [{opacity:.78,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}]
+      : [{opacity:.72,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}];
+    const a=el.animate(keyframes,{duration,delay,easing:'cubic-bezier(.18,.75,.24,1)',fill:'backwards'});
+    active.add(a);a.finished.catch(()=>{}).finally(()=>active.delete(a));
+    return a;
+  };
+  const observeMap=new Map();
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      const opts=observeMap.get(entry.target)||{};
+      observeMap.delete(entry.target);
+      entry.target.dataset.ercMotion='played';
+      animate(entry.target,opts);
+    }
+  },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  const queue=(el,opts={})=>{
+    if(!el || seen.has(el) || el.closest('[hidden],dialog,.hero-stack-frames,.erc-purpose-panel,.erc-purpose-list')) return;
+    seen.add(el);el.dataset.ercMotion='ready';observeMap.set(el,opts);observer.observe(el);
+  };
+  const hero=main.querySelector('section');
+  if(hero){
+    const heroCopy=hero.querySelector('.story-hero-copy,.md-hero-copy,.cc-hero-copy,.book-hero-copy,.lc-hero-grid > div:first-child,.goal-intro-grid > div:first-child') || hero.querySelector('.wrap') || hero;
+    const heroPieces=Array.from(heroCopy.children).filter(el=>el.matches('h1,.eyebrow,p,.actions,.hero-review,.book-facts,.erc-reels-jump') && !el.classList.contains('review-date'));
+    const visual=hero.querySelector('.story-hero-visual,.md-hero-media,.cc-hero-visual,.book-showcase,.lc-hero-info');
+    const refresh=performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
+    const offset=refresh?500:0;
+    const startHero=(el,i,type='up')=>{
+      if(!el)return;
+      if(el.getBoundingClientRect().top<window.innerHeight && el.getBoundingClientRect().bottom>0){
+        seen.add(el);el.dataset.ercMotion='played';
+        animate(el,{type,delay:offset+Math.min(i*85,340),duration:type==='visual'?720:600,distance:18});
+      }else queue(el,{type,delay:0,duration:600});
+    };
+    heroPieces.forEach((el,i)=>startHero(el,i));
+    startHero(visual,2,'visual');
+  }
+  const groups=[
+    '.story-band .wrap > span','.erc-global-list > li','.course-card-grid > *','.course-preview-list > *',
+    '.goal-path-grid > *','.erc-reels-grid > .erc-reel-card','.cards.quotes > .card',
+    '#pricing .cards > .card','.md-method-band-grid > div','.md-principle-grid > article',
+    '.md-real-grid > article','.md-trust-grid > div','.cc-enroll-grid > *','.cc-pain-list > *',
+    '.cc-classroom-grid > *','.cc-steps > *','.lc-library-grid > .lc-library-card',
+    '.lc-steps > li','.book-chapters > *','.goal-benefits > *','.goal-steps > *',
+    '.vertical-timeline > li','.catalog-entry > .lesson-art','.catalog-entry > .catalog-copy',
+    '.course-journey-map > *','.related-list > *'
+  ];
+  groups.forEach(selector=>{
+    const counts=new WeakMap();
+    main.querySelectorAll(selector).forEach(el=>{
+      const parent=el.parentElement,index=counts.get(parent)||0;counts.set(parent,index+1);
+      queue(el,{delay:Math.min(index%4*75,225),duration:510,distance:17});
+    });
+  });
+  const legacy='.story-home .section-head,.story-problem .story-split,.story-method .method-flow,.story-demo .demo-grid,.story-home .book-feature';
+  main.querySelectorAll('section').forEach(section=>{
+    if(section===hero)return;
+    const title=section.querySelector('.md-section-intro,.cc-section-heading,.lc-library-head,.erc-reels-heading,.book-reader-heading,.section-head,h2');
+    if(title && !title.closest(legacy) && !title.closest('[data-erc-motion]'))queue(title,{duration:590,distance:15});
+  });
+  main.querySelectorAll('.method-intro,.assessment-promo-grid > :first-child,.finder-result,.classroom-section .classroom-gallery,.plan-finder,.md-demo,.cc-topic-panel,.cc-question-panel,.lc-video-panel,.book-reader-shell,.md-cta-grid,.cc-final-grid,.lc-cta,.book-next-grid').forEach(el=>{
+    if(!el.closest(legacy) && !el.closest('[data-erc-motion]'))queue(el,{duration:550,distance:13});
+  });
+  const pulse=el=>{
+    if(!el || !el.getClientRects().length || preference.matches)return;
+    feedback.get(el)?.cancel();
+    const a=el.animate([{opacity:.82,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:280,easing:'ease-out'});
+    feedback.set(el,a);active.add(a);a.finished.catch(()=>{}).finally(()=>active.delete(a));
+  };
+  main.addEventListener('change',e=>{
+    if(e.target.matches('#course-finder input[name="course-goal"]'))requestAnimationFrame(()=>pulse(main.querySelector('#course-finder .finder-result')));
+  });
+  main.addEventListener('click',e=>{
+    const control=e.target.closest('.finder-option,.md-demo-tabs button,.md-demo-nav button,.classroom-tabs a');
+    if(!control)return;
+    requestAnimationFrame(()=>{
+      if(control.matches('.finder-option'))pulse(main.querySelector('#plan-finder .finder-result'));
+      else if(control.closest('.md-demo'))pulse(main.querySelector('.md-step:not([hidden])'));
+      else pulse(main.querySelector('#classroom-open'));
+    });
+  });
+  preference.addEventListener?.('change',e=>{if(e.matches){observer.disconnect();active.forEach(a=>a.cancel());active.clear()}});
+})();
