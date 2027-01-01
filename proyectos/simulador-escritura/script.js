@@ -114,14 +114,23 @@ jumpSummary.addEventListener('click', () => {
 jumpOpinion.addEventListener('click', () => {
   blockOpinion.scrollIntoView({behavior:'smooth', block:'start'});
 });
-const observer = new IntersectionObserver((entries) => {
+const phoneWriting = window.matchMedia('(max-width:760px)');
+const makeObserver = () => new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if(entry.isIntersecting){
       if(entry.target === blockSummary){ jumpSummary.classList.add('active'); jumpOpinion.classList.remove('active'); }
       if(entry.target === blockOpinion){ jumpOpinion.classList.add('active'); jumpSummary.classList.remove('active'); }
     }
   });
-}, {root: writingScroll, threshold: 0.5});
+}, {root: phoneWriting.matches ? null : writingScroll, threshold: 0.5});
+let observer = makeObserver();
+phoneWriting.addEventListener?.('change', () => {
+  observer.disconnect();
+  observer = makeObserver();
+  if(document.getElementById('screen-test').classList.contains('active')){
+    observer.observe(blockSummary);observer.observe(blockOpinion);
+  }
+});
 
 function startTest(resuming = false){
   document.getElementById('testTitle').textContent = state.passage.title;
