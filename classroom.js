@@ -25,6 +25,9 @@
     opener.href = choice.href;
     title.textContent = d.title;
     description.textContent = d.description;
+    const course=document.getElementById('classroom-course');
+    const paths={conversacion:'conversacional',escucha:'neuro',lectura:'acento',trabajo:'trabajo',vocabulario:'gramatica',sesion:'neuro'};
+    if(course){const target=paths[d.classroom]||'conversacional';course.href=target==='trabajo'?'/ingles-para-trabajo/':'/lineas-de-tiempo/'+target+'/';course.dataset.topic=target;}
     if (typeof window.ercTrack === 'function') window.ercTrack('classroom_activity_view', {activity: d.classroom});
   }));
   if (dialog && typeof dialog.showModal === 'function') {

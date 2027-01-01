@@ -6,19 +6,19 @@ New static, Spanish-language front end. No changes to the original repository, D
 Run `python -m http.server 8000` from this repository, then open http://localhost:8000. Use a domain root because course and timeline routes include root-relative links.
 
 ## Safety
-Every page is marked noindex,follow to prevent duplicate search listings while reviewing. The existing public WhatsApp and Calendar destinations are reused; **do not submit fake leads**. The inquiry form prepares a message; it does not claim an inquiry was received. No GA4 data is sent by default. Email delivery is off; a consent control and optional email field become available only if a verified HTTPS endpoint is configured. Nothing sends automatically on the preview.
+Every page is marked noindex,follow to prevent duplicate search listings while reviewing. The existing public WhatsApp and Calendar destinations are reused; **do not submit fake leads**. The contact selector opens a message in WhatsApp or email; it does not claim an inquiry was received. GA4 loads only after the visitor opts in on an approved hostname. Email and WhatsApp inquiries are sent by the visitor, not automatically.
 
 ## Before launch
 - Confirm Conversation Club January 4 date, actual price, level, hours and availability; update both homepage and club page. Date is based on prior ERC enrollment planning, not a live booking record.
 - Confirm Full Training format and exact Study Plus session count, plus billing terms. No unsupported price reductions or claims added.
-- Verify customer-approved GA4 property and events; enable analyticsId in config.js only after approval. Track booking completion and enrollment through verified reconciliation/integration. Do not send PII to GA4. Test email separately with authorized real details before enabling a service.
+- Verify receipt of consented GA4 events and configure real conversion milestones. Track booking completion and enrollment through verified reconciliation/integration. Do not send PII to GA4. Test email separately with authorized real details before enabling a service.
 - Verify the current Google reviews count/rating, privacy and payment terms with the owner.
 - When replacing the live site, add production canonical and og:url tags, publish production sitemap and robots directive, remove noindex only on approved site, connect Search Console and request indexing. Keep the staging site noindex.
 - Existing educational library (projects/articles/books) remains linked explicitly to the current live site for now; migrate all long-form legacy resources separately if desired.
 - Use Lighthouse and mobile/desktop real-device QA on the deployed preview. Current source image optimization and click-to-load video reduce payload; field performance must be remeasured.
 
 ## Events
-Local preview events in window.ERC_EVENTS: whatsapp_click, booking_click, view_item, select_item, form_start, lead_message_prepared, quiz_start, quiz_complete, video_load, course_recommendation. generate_lead or lead_submit_error only for enabled email opt-in and verified service response. No completed booking or enrollment claimed. 
+Local preview events in window.ERC_EVENTS: whatsapp_click, booking_click, view_item, select_item, form_start, lead_message_prepared, quiz_start, quiz_complete, video_load, course_recommendation. No completed booking or enrollment claimed; record confirmed milestones only through verified reconciliation. 
 
 ## Narrative redesign
 - Self-hosted Latin variable WOFF2 fonts (Plus Jakarta Sans and DM Sans) with original OFL license files in assets/fonts. No remote font requests.
@@ -35,3 +35,6 @@ Local preview events in window.ERC_EVENTS: whatsapp_click, booking_click, view_i
 - For native ERC videos, upload owner-approved MP4 (speech-only/original or appropriately licensed audio), WebP poster and optional captions VTT into assets/videos, and add metadata in video-library.js: {id, title, src, poster, captions, lang}. Videos are click-to-play with preload=none. No external TikTok embed or fabricated video title. TikTok profile links directly; individual video assets must be supplied by owner.
 - Publish only student-approved video/stories; the existing genuine Google review excerpts remain as evidence. Never infer individual outcomes or before/after improvement.
 - Suggested follow-up: when an actual inquiry is received, log the contact and source securely, reply with the applicable course and booking link, then follow up after 1–2 business days *only with appropriate consent*. Suggested Spanish reply: "¡Hola! Gracias por escribir a ERC Academy. ¿Qué te gustaría mejorar primero? Podemos orientarte y reservar una clase inicial sin costo." After an attended class, share the recommended plan, price and schedule; record enrollment only when confirmed. Automated messages require an authorized service or WhatsApp Business integration and opt-in; none is enabled here.
+
+## Conversion readiness pass
+The preview now supports optional consent-based GA4, a concise direct inquiry flow (WhatsApp or user-sent email), course links from real classroom examples, clearer enrollment and a Spanish booking guide. No automated mail submission or fake conversion is claimed. Separate preview traffic by hostname; see launch/marketing-plan.md for measurement and campaign links. Keep the lead log private. The original site and DNS have not changed. Run scripts/prepare-production.py only with an approved migration plan; it fails if legacy resources would be lost.

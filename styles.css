@@ -396,3 +396,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 @media (prefers-reduced-motion:reduce){
   main [data-erc-motion]{animation:none!important;transition:none!important}
 }
+
+/* Conversion pass: explicit offer, low-friction intent, optional analytics. */
+.hero-enrollment{border-left:3px solid #cda43d;padding:9px 0 9px 15px;margin:16px 0 8px;display:grid;gap:2px;color:#073b78}
+.hero-enrollment strong{font-size:1rem;font-weight:750}.hero-enrollment span{font-size:.88rem;color:#4e5e70}
+.story-hero-copy .micro .text-link{font-size:inherit}
+.cro-contact-intent{display:grid;gap:12px;align-content:start}.cro-contact-intent h3{margin:0;color:#073b78}.cro-contact-intent p{margin:0}.cro-contact-intent .btn{width:100%;text-align:center}.cro-contact-intent small{line-height:1.5}
+.classroom-course{display:inline-block;margin-top:.6rem}
+.booking-guide{padding:clamp(50px,8vw,100px) 0}.booking-guide-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:52px;align-items:center}.booking-guide-steps{padding:clamp(24px,4vw,44px);border-top:4px solid #cda43d}.booking-guide-steps h2{font-size:clamp(25px,3vw,36px)}.booking-help{align-self:center}
+.erc-measurement{position:fixed;z-index:1000;bottom:18px;right:18px;width:min(380px,calc(100vw - 36px));padding:16px 18px;background:#fff;color:#14283c;border:1px solid #dce1e5;border-left:4px solid #cda43d;box-shadow:0 6px 30px #07182726;border-radius:8px}
+.erc-measurement[hidden]{display:none!important}.erc-measurement strong{color:#073b78}.erc-measurement p{font-size:.88rem;margin:5px 0 12px;line-height:1.4}.erc-measurement-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.erc-measurement-actions a{font-size:.82rem;color:#073b78}.erc-measurement-settings{font:inherit;font-size:.83rem;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;align-self:end;justify-self:start;text-align:left;padding:5px 0}
+@media(max-width:760px){.booking-guide-grid{grid-template-columns:1fr;gap:30px}.erc-measurement{bottom:77px;right:10px;width:calc(100vw - 20px);padding:12px 14px}.hero-enrollment{margin:12px 0 8px}}

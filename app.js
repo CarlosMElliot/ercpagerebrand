@@ -38,44 +38,87 @@
 (() => {
   const cfg=window.ERC_CONFIG||{};
   const rows=window.ERC_EVENTS=[];
-  const track=(name,params={})=>{const event={name,...params};rows.push(event);if(window.gtag)window.gtag('event',name,params)};
+  const analyticsId=cfg.analyticsId||'';
+  const eligible=/^G-[A-Z0-9]+$/.test(analyticsId)&&(cfg.analyticsHosts||[]).includes(location.hostname);
+  const environment=location.hostname==='ercpagerebrand.vercel.app'?'preview':'production';
+  const storageKey='erc_analytics_choice_v1';
+  let choice=null, loaded=false;
+  try{choice=localStorage.getItem(storageKey)}catch{}
+  const track=(name,params={})=>{
+    const event={name,...params};rows.push(event);if(rows.length>250)rows.shift();
+    if(eligible&&choice==='accept'&&window.gtag)window.gtag('event',name,{...params,erc_environment:environment});
+  };
   window.ercTrack=track;
-  if(/^G-[A-Z0-9]+$/.test(cfg.analyticsId||'')){
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-    window.gtag('js',new Date());window.gtag('config',cfg.analyticsId,{send_page_view:true});
-    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.analyticsId);document.head.append(s);
+  function activate(){
+    if(!eligible||choice!=='accept')return;
+    window['ga-disable-'+analyticsId]=false;
+    if(loaded)return;
+    loaded=true;window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js',new Date());
+    window.gtag('config',analyticsId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,erc_environment:environment});
+    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(analyticsId);document.head.append(script);
   }
+  function preferences(){
+    if(!eligible)return;
+    let panel=document.getElementById('erc-measurement');
+    if(!panel){
+      panel=document.createElement('aside');panel.id='erc-measurement';panel.className='erc-measurement';panel.setAttribute('aria-label','Preferencias de medición');
+      panel.innerHTML='<strong>Medición opcional</strong><p>Permite estadísticas de uso para mejorar ERC. Puedes seguir sin compartirlas.</p><div class="erc-measurement-actions"><button type="button" class="btn small" data-choice="accept">Aceptar</button><button type="button" class="btn outline small" data-choice="decline">Rechazar</button><a href="/privacidad/">Privacidad</a></div>';
+      document.body.append(panel);
+      panel.addEventListener('click',e=>{
+        const button=e.target.closest('[data-choice]');if(!button)return;
+        choice=button.dataset.choice;try{localStorage.setItem(storageKey,choice)}catch{}
+        if(choice==='accept'){window['ga-disable-'+analyticsId]=false;if(loaded)window.gtag('consent','update',{analytics_storage:'granted'});activate();}
+        else{if(loaded)window.gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-'+analyticsId]=true;}
+        panel.hidden=true;document.getElementById('erc-measurement-settings')?.focus();
+      });
+    }
+    panel.hidden=false;
+  }
+  if(eligible){
+    if(choice==='accept')activate();else window['ga-disable-'+analyticsId]=true;
+    const footer=document.querySelector('.footer .footer-row')||document.querySelector('footer');
+    if(footer){const control=document.createElement('button');control.type='button';control.id='erc-measurement-settings';control.className='erc-measurement-settings';control.textContent='Preferencias de medición';control.addEventListener('click',preferences);(footer.matches('.footer-row')?footer.lastElementChild||footer:footer).append(control);}
+    if(choice!=='accept'&&choice!=='decline')preferences();
+  }
+  // Attribute opt-in campaign links to a fixed public source label, without contact data.
+  const knownSources={tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',google:'Google'};
+  let campaignSource='';
+  try{
+    const incoming=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+    if(incoming&&Object.hasOwn(knownSources,incoming))sessionStorage.setItem('erc_campaign_source',incoming);
+    const remembered=sessionStorage.getItem('erc_campaign_source');
+    campaignSource=Object.hasOwn(knownSources,incoming)?knownSources[incoming]:Object.hasOwn(knownSources,remembered)?knownSources[remembered]:'';
+  }catch{}
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');if(!a)return;
+    if(campaignSource&&a.href.startsWith('https://wa.me/')){
+      const url=new URL(a.href),message=url.searchParams.get('text')||'Hola ERC Academy.';
+      if(!message.includes('Referencia de campaña:'))url.searchParams.set('text',message+' Referencia de campaña: '+campaignSource+'.');
+      a.href=url.href;
+    }
     const place=a.dataset.placement||a.closest('section')?.id||'navigation';
     if(a.href.startsWith('https://wa.me/'))track('whatsapp_click',{placement:place,program:a.dataset.program||'general'});
     if(a.href.startsWith('https://calendar.app.google/'))track('booking_click',{placement:place});
+    if(a.getAttribute('href')==='/reservar/')track('booking_guide_click',{placement:place});
     if(a.dataset.program)track('select_item',{item:a.dataset.program});
-    if(['assessment_cta','goal_page_click','social_channel_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general'});
+    if(['assessment_cta','goal_page_click','social_channel_click','email_inquiry_click','classroom_course_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general'});
     const menu=a.closest('.mobile-nav');if(menu)menu.open=false;
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mobile-nav[open]').forEach(x=>{x.open=false;x.querySelector('summary').focus()})});
-  const form=document.querySelector('#lead-form');
-  if(form){
-    const emailFields=document.querySelector('#email-fields');const emailEnabled=!!(emailFields && /^https:\/\//.test(cfg.emailEndpoint||''));if(emailEnabled){emailFields.hidden=false;emailFields.querySelectorAll('input').forEach(el=>el.disabled=false)}
-    form.addEventListener('input',()=>{const prepared=document.querySelector('#prepared-link'),status=document.querySelector('#lead-status');if(prepared&&!prepared.hidden){prepared.hidden=true;prepared.removeAttribute('href');status.textContent='Actualiza tu mensaje antes de enviarlo.'}});
-    let started=false;form.addEventListener('input',()=>{if(!started){started=true;track('form_start')}});
-    form.addEventListener('submit',async e=>{
-      e.preventDefault();if(!form.reportValidity())return;
-      const f=new FormData(form);if(f.get('website'))return;
-      const name=String(f.get('name')).trim(),goal=String(f.get('goal')),phone=String(f.get('phone')||'').trim();
-      if(!name|| (phone && phone.replace(/\D/g,'').length<8)){const el=!name?form.elements.name:form.elements.phone;el.setCustomValidity('Revisa este campo.');el.reportValidity();el.addEventListener('input',()=>el.setCustomValidity(''),{once:true});return;}
-      const email=String(f.get('email')||'').trim(),emailConsent=emailEnabled&&f.get('email_opt_in')==='on';if(emailConsent&&!phone&&!email){const el=form.elements.email;el.setCustomValidity('Incluye un correo o WhatsApp para recibir respuesta.');el.reportValidity();const clear=()=>{el.setCustomValidity('');form.removeEventListener('input',clear)};form.addEventListener('input',clear);return;}
-      const msg='Hola ERC Academy, soy '+name+'. Me interesa '+goal+'.'+(phone?' Mi contacto: '+phone+'.':'')+' ¿Me pueden compartir información?';
-      const link=document.querySelector('#prepared-link'),status=document.querySelector('#lead-status');
-      link.href='https://wa.me/'+cfg.phone+'?text='+encodeURIComponent(msg);link.hidden=false;
-      status.textContent='Tu mensaje está preparado. Ábrelo en WhatsApp y pulsa Enviar para completar tu consulta.';
-      track('lead_message_prepared',{program:goal});
-      if(emailConsent){
-        const b=form.querySelector('button');b.disabled=true;
-        try{const r=await fetch(cfg.emailEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,telefono:phone,email,metas:goal,_subject:'Consulta ERC Academy'})});const d=await r.json();if(!r.ok||!(d.success===true||d.success==='true'))throw Error();status.textContent='El servicio aceptó tu consulta por correo. También puedes escribirnos por WhatsApp.';track('generate_lead',{method:'email',program:goal});}catch{status.textContent='No pudimos confirmar el correo. Usa el enlace de WhatsApp.';track('lead_submit_error',{method:'email'})}finally{b.disabled=false;}
-      }
-    });
+  const intent=document.querySelector('#lead-goal');
+  if(intent){
+    const wa=document.querySelector('#lead-whatsapp'),email=document.querySelector('#lead-email');
+    const update=()=>{
+      const goal=intent.value;
+      const msg='Hola ERC Academy, me interesa '+goal+'. ¿Me pueden orientar sobre horarios y opciones de estudio?';
+      wa.href='https://wa.me/'+cfg.phone+'?text='+encodeURIComponent(msg);
+      wa.dataset.program=goal;
+      email.href='mailto:'+cfg.email+'?subject='+encodeURIComponent('Consulta ERC Academy: '+goal)+'&body='+encodeURIComponent(msg);
+    };
+    intent.addEventListener('change',()=>{update();track('lead_intent_select',{program:intent.value,placement:'contact_intent'})});update();
   }
   const programCards=document.querySelectorAll('[data-program-view]');
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){track('view_item',{item:entry.target.dataset.programView});observer.unobserve(entry.target)}})},{threshold:0.5});programCards.forEach(el=>observer.observe(el));}
