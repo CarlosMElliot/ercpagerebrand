@@ -333,7 +333,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
   function mount(){
     if(mounted)return;
     mounted=true;
-    const ids=['inicio','comunidad-internacional','tipos-cursos','pricing','evaluacion','experimenta','testimonials','punto-de-partida','objetivos','about','en-clase','videos-erc','explora-erc','preguntas','contact'];
+    const ids=['inicio','tipos-cursos','pricing','evaluacion','experimenta','testimonials','comunidad-internacional','punto-de-partida','objetivos','about','en-clase','videos-erc','explora-erc','preguntas','contact'];
     const band=main.querySelector(':scope > .story-band');
     const byId=id=>document.getElementById(id);
     // Existing nodes are moved, not copied. Keep source links, listeners and IDs.
@@ -368,5 +368,116 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     if(!a||!mounted)return;
     let url;try{url=new URL(a.href,location.href)}catch{return;}
     if(url.origin===location.origin&&url.pathname===location.pathname&&url.hash)reveal(url.hash);
+  });
+})();
+
+
+/* Mobile conversion journey, reversible on desktop resize. */
+(() => {
+  if(!window.matchMedia)return;
+  const media=window.matchMedia('(max-width:760px)');
+  const main=document.querySelector('main.story-home');
+  const undo=[];
+  let active=false,selectPlan=null,planCards=[];
+  function move(node,parent,before=null){
+    if(!node||!parent||!node.parentNode)return;
+    const marker=document.createComment('mobile layout position');
+    node.before(marker);parent.insertBefore(node,before);
+    undo.push(()=>{if(node.isConnected&&marker.isConnected)marker.before(node);marker.remove()});
+  }
+  function text(node,value){
+    if(!node)return;
+    const old=Array.from(node.childNodes);
+    node.textContent=value;undo.push(()=>node.replaceChildren(...old));
+  }
+  function mark(node,cls){
+    if(!node)return;node.classList.add(cls);undo.push(()=>node.classList.remove(cls));
+  }
+  function disclosure(node,label){
+    if(!node||!node.parentNode)return;
+    const d=document.createElement('details');d.className='erc-mobile-fold erc-mobile-secondary';
+    const s=document.createElement('summary');s.textContent=label;
+    const inner=document.createElement('div');inner.className='erc-mobile-fold-body';
+    d.append(s,inner);node.before(d);inner.append(node);
+    undo.push(()=>{if(d.isConnected){d.before(node);d.remove()}});
+    return d;
+  }
+  function mountFooter(){
+    document.querySelectorAll('footer .footer-links').forEach(links=>{
+      const sibling=links.nextElementSibling;
+      const resource=sibling?.nextElementSibling;
+      const hasResource=resource?.querySelector('a[href*="/articulos/"], a[href*="/proyectos/"], a[href*="/libros/"]');
+      if(hasResource)disclosure(resource,'Recursos ERC');
+      disclosure(links,'Cursos y recursos de estudio');
+    });
+  }
+  function mountPlans(){
+    const list=main.querySelector('#pricing .cards');
+    if(!list)return;
+    planCards=Array.from(list.querySelectorAll(':scope > .card'));
+    if(planCards.length!==4){planCards=[];return;}
+    const chooser=document.createElement('div');chooser.className='erc-mobile-plan-chooser';
+    chooser.setAttribute('role','group');chooser.setAttribute('aria-label','Elige tu modalidad de estudio');
+    const buttons=planCards.map((card,i)=>{
+      const b=document.createElement('button');b.type='button';
+      const name=document.createElement('strong');name.textContent=card.querySelector('h3')?.textContent.trim()||'Modalidad';
+      const price=document.createElement('span');price.textContent=card.querySelector('.price')?.textContent.trim()||'Consultar';
+      b.append(name,price);b.setAttribute('aria-controls',card.id);b.addEventListener('click',()=>selectPlan(i));chooser.append(b);return b;
+    });
+    list.before(chooser);list.classList.add('erc-mobile-plans-active');
+    const previous=planCards.map(c=>c.hidden);
+    selectPlan=i=>{
+      planCards.forEach((card,n)=>{card.hidden=i!==n;buttons[n].setAttribute('aria-pressed',String(i===n))});
+    };
+    selectPlan(0);
+    undo.push(()=>{planCards.forEach((c,i)=>c.hidden=previous[i]);list.classList.remove('erc-mobile-plans-active');chooser.remove();selectPlan=null;planCards=[]});
+  }
+  function openPlan(hash,scroll=false){
+    if(!active||!selectPlan||!hash)return;
+    let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}
+    const target=document.getElementById(id);
+    const i=planCards.findIndex(c=>c===target||c.contains(target));
+    if(i<0)return;
+    const wasHidden=planCards[i].hidden;selectPlan(i);
+    if(scroll&&wasHidden)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  function mount(){
+    if(active)return;active=true;
+    mark(document.body,'erc-phone-journey');
+    mountFooter();
+    if(!main)return;
+    const copy=main.querySelector('.story-hero-copy');
+    const visual=main.querySelector('.story-hero-visual');
+    const actions=copy?.querySelector('.actions');
+    if(copy&&visual&&actions){
+      move(visual,copy,actions.nextSibling);
+      const announcement=document.querySelector('.erc-club-announcement');
+      if(announcement){mark(announcement,'erc-mobile-hero-countdown');move(announcement,copy,visual.nextSibling)}
+    }
+    text(copy?.querySelector('.hero-lead'),'¿Entiendes inglés, pero te cuesta responder? Practica con una guía real para conversar con confianza.');
+    text(main.querySelector('#pricing .section-head h2'),'Elige cómo quieres estudiar.');
+    text(main.querySelector('#pricing .section-head p:not(.eyebrow)'),'El curso define qué entrenas; la modalidad, cómo estudias y cuánto pagas.');
+    mountPlans();
+    text(main.querySelector('#evaluacion h2'),'Descubre tu punto de partida.');
+    text(main.querySelector('#evaluacion .assessment-promo-grid > div > p:not(.eyebrow,.micro)'),'Responde unas preguntas y ejercicios cortos para recibir una recomendación de práctica.');
+    text(main.querySelector('#experimenta h2'),'Listening Challenge');
+    text(main.querySelector('#experimenta .demo-grid > div:last-child > p:not(.eyebrow,.micro)'),'Pon a prueba tu comprensión auditiva y descubre qué practicar después.');
+    text(main.querySelector('#experimenta .actions .btn'),'Prueba tu comprensión auditiva ↗');
+    const intent=main.querySelector('#lead-intent');
+    if(intent)disclosure(intent,'Enviar una consulta personalizada');
+    openPlan(location.hash,true);
+  }
+  function restore(){
+    if(!active)return;
+    undo.splice(0).reverse().forEach(fn=>fn());
+    active=false;
+  }
+  const sync=()=>media.matches?mount():restore();
+  sync();media.addEventListener?.('change',sync);
+  window.addEventListener('hashchange',()=>openPlan(location.hash,true));
+  document.addEventListener('click',e=>{
+    if(!active||!selectPlan)return;
+    const a=e.target.closest('a[href]');if(!a)return;
+    try{const url=new URL(a.href,location.href);if(url.origin===location.origin&&url.pathname===location.pathname)openPlan(url.hash)}catch{}
   });
 })();
