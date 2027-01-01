@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ercpagerebrand\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://ercacademynic.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.ercacademynic\\.com"
+        }
+      ],
+      "destination": "https://ercacademynic.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/libros/fixing-my-voice/:path*",
+      "destination": "/libros/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ercpagerebrand\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
+}

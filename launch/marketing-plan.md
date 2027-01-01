@@ -1,5 +1,5 @@
 # ERC launch and acquisition plan
-This is a separate preview. Do not connect the custom domain or remove noindex until the launch checklist is approved.
+The official domain has been moved to this project. Production SEO configuration is served from this repository.
 
 ## Funnel and reporting
 - GA4 measurement ID: G-8W5N2QYDJF; use hostname to separate ercpagerebrand.vercel.app from ercacademynic.com. Consent is optional; declined sessions will not be measured by GA4.
@@ -8,14 +8,14 @@ This is a separate preview. Do not connect the custom domain or remove noindex u
 - GA4 Admin: create key events for genuine confirmed milestones only after a verified CRM or booking reconciliation. Optional micro-conversion reports can use click events without calling them sales. Register event-scoped erc_environment, placement, program if needed. No names, email or telephone in GA event parameters.
 - Email inquiry opens the user's mail app. Direct WhatsApp remains primary. Automated email capture requires a verified endpoint, delivery test using authorized details and consent.
 
-## Organic campaign links (switch origin only after launch)
+## Organic campaign links (official domain)
 | Channel | Intended audience | URL |
 |---|---|---|
-| TikTok | Listening practice | https://ercpagerebrand.vercel.app/listening-challenge/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=listening_jan |
-| Instagram | People who understand but freeze | https://ercpagerebrand.vercel.app/ingles-conversacional/?utm_source=instagram&utm_medium=organic_social&utm_campaign=habla_jan |
-| Facebook | Career-focused learners | https://ercpagerebrand.vercel.app/ingles-para-call-center/?utm_source=facebook&utm_medium=organic_social&utm_campaign=trabajo_jan |
-| YouTube | Practice with ERC | https://ercpagerebrand.vercel.app/evaluacion-ingles/?utm_source=youtube&utm_medium=organic_social&utm_campaign=perfil_jan |
-| TikTok | Interview candidates | https://ercpagerebrand.vercel.app/ingles-para-entrevistas/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=entrevistas_jan |
+| TikTok | Listening practice | https://ercacademynic.com/listening-challenge/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=listening_jan |
+| Instagram | People who understand but freeze | https://ercacademynic.com/ingles-conversacional/?utm_source=instagram&utm_medium=organic_social&utm_campaign=habla_jan |
+| Facebook | Career-focused learners | https://ercacademynic.com/ingles-para-call-center/?utm_source=facebook&utm_medium=organic_social&utm_campaign=trabajo_jan |
+| YouTube | Practice with ERC | https://ercacademynic.com/evaluacion-ingles/?utm_source=youtube&utm_medium=organic_social&utm_campaign=perfil_jan |
+| TikTok | Interview candidates | https://ercacademynic.com/ingles-para-entrevistas/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=entrevistas_jan |
 
 No campaign posted or paid ad launched by this change. WhatsApp links include a fixed campaign-source label when arriving from a recognized UTM source.
 
@@ -28,7 +28,7 @@ No campaign posted or paid ad launched by this change. WhatsApp links include a 
 
 ## Migration gate
 - Export current indexed URL inventory; preserve existing paths and approve exact 301 mappings, including old book route if verified.
-- /articulos/ and /proyectos/ remain on the existing domain and MUST be migrated or hosted separately before cutover. Do not redirect them to an empty page.
-- Run scripts/prepare-production.py from a complete checkout with a new external output folder and verified legacy origin if needed. This creates canonical tags, production sitemap and robots.txt; preview remains noindex.
+- /articulos/ and /proyectos/ were restored from ERC’s older repository, retaining published route paths. Legacy comments are disabled pending a verified backend.
+- Production canonical tags, sitemap and robots.txt are committed directly. The old default Vercel alias redirects to the official domain; generated preview deployments use Vercel noindex protection.
 - Confirm DNS, HTTPS, domain and existing search console property, redirects, canonical URLs, sitemap and noindex removal on production only.
 - Submit sitemap and request indexing after verification. Track mobile Core Web Vitals on the production host.

@@ -11,6 +11,8 @@ parser.add_argument('--domain', default='https://ercacademynic.com')
 parser.add_argument('--legacy-origin', help='Verified HTTPS host serving original /articulos/ and /proyectos/ if not migrated.')
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
+if (root/'sitemap.xml').exists():
+    parser.error('Production metadata is already committed; deploy this branch directly.')
 out=args.output.resolve()
 domain=args.domain.rstrip('/')
 def https_origin(url):
