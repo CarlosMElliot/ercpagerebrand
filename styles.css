@@ -684,3 +684,57 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   .erc-club-announcement .erc-club-announcement-timer{gap:3px}
   .erc-club-announcement .erc-club-announcement-timer b{font-size:12px}
 }
+
+/* ERC signature mobile header: restrained surface, gold timing, refined menu. */
+@media(max-width:760px){
+  .erc-club-announcement{
+    background:#102e50;border-bottom:1px solid #c5a253;padding-inline:12px;
+  }
+  .erc-club-announcement .erc-club-announcement-inner{
+    min-height:37px;max-width:560px;gap:7px
+  }
+  .erc-club-announcement .erc-club-announcement-copy strong{
+    font-weight:650;color:#fff;letter-spacing:-.15px
+  }
+  .erc-club-announcement .erc-club-announcement-timer{
+    padding:3px 5px;border-radius:4px;background:#ffffff0c;
+    border:1px solid #d6b96430;gap:3px
+  }
+  .erc-club-announcement .erc-club-announcement-timer b{
+    color:#f4d27c;font-weight:700;font-variant-numeric:tabular-nums
+  }
+  .erc-club-announcement .erc-club-announcement-timer small{color:#e5c675}
+  .erc-club-announcement .erc-club-announcement-inner>a{
+    color:#f5df9f;font-weight:650;text-decoration:none;letter-spacing:-.15px
+  }
+  .erc-club-announcement .erc-club-announcement-inner>a:hover,
+  .erc-club-announcement .erc-club-announcement-inner>a:focus-visible{
+    color:#fff;text-decoration:underline
+  }
+  header.nav{background:#fffdf8;border-bottom:1px solid #e4e1d9;box-shadow:0 2px 8px #102e5008}
+  header.nav .nav-inner{min-height:56px;width:calc(100% - 32px);padding-block:4px}
+  header.nav .brand{font-size:17px;font-weight:800;gap:8px;letter-spacing:-.65px;color:#0b3768}
+  header.nav .brand:before{width:34px;height:34px}
+  header.nav .erc-mobile-nav>summary{
+    background:#f5f3ed;border:1px solid #e2dfd4;border-radius:9px;color:#0b3768;
+    width:44px;height:44px;box-shadow:none
+  }
+  header.nav .erc-mobile-label{display:none}
+  header.nav .erc-mobile-icon{font-size:0;position:relative;width:18px;height:14px;display:block}
+  header.nav .erc-mobile-icon:before,
+  header.nav .erc-mobile-icon:after{
+    content:"";position:absolute;display:block;left:0;width:18px;height:2px;border-radius:2px;background:currentColor
+  }
+  header.nav .erc-mobile-icon:before{top:3px}
+  header.nav .erc-mobile-icon:after{bottom:3px}
+  header.nav .erc-mobile-nav[open] .erc-mobile-icon:before{top:6px;transform:rotate(45deg)}
+  header.nav .erc-mobile-nav[open] .erc-mobile-icon:after{bottom:6px;transform:rotate(-45deg)}
+  header.nav .erc-mobile-nav .erc-mobile-menu{right:0;border-top:2px solid #cda43d;border-radius:10px}
+}
+@media(max-width:340px){
+  .erc-club-announcement{padding-inline:8px}
+  .erc-club-announcement .erc-club-announcement-inner{gap:4px}
+  .erc-club-announcement .erc-club-announcement-timer{padding-inline:3px}
+  header.nav .brand{font-size:15px}
+  header.nav .nav-inner{width:calc(100% - 24px)}
+}
