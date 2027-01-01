@@ -112,3 +112,22 @@
 @media(max-width:800px){.md-hero-grid,.md-section-intro,.md-demo,.md-trust-grid,.md-cta-grid{grid-template-columns:1fr;gap:20px}.md-hero-media{margin-right:8px}.md-section-intro{margin-bottom:24px}.md-hero-copy{max-width:670px}.md-method-band-grid>div{padding:18px 10px;display:block}.md-method-band-grid>div>span{display:block;padding:0;margin-bottom:5px}.md-method-band-grid strong{font-size:19px;display:block;margin-bottom:6px}.method-page .md-method-band-grid p{font-size:12px}.md-demo-info{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.md-demo-info img{height:100%;aspect-ratio:auto}.md-demo-info>div{padding:17px}.method-page .md-demo-info h3{font-size:23px}.md-demo-info>div p{font-size:13px}.md-real-grid{grid-template-columns:1fr;gap:12px}.md-real-grid article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.md-real-grid article>a{height:100%;min-height:130px;aspect-ratio:auto}.md-real-grid article>div{padding:14px}.method-page .md-real-grid h3{font-size:19px}.method-page .md-real-grid p{font-size:13px}.md-science{border-left:0;border-top:1px solid var(--md-line);padding:24px 0 0}.md-cta-grid>div:last-child{max-width:420px}.md-cta-grid{gap:26px}}
 @media(max-width:480px){.method-page .md-hero h1{font-size:43px}.md-hero .actions{display:grid;grid-template-columns:1fr}.md-media-header{padding:10px;font-size:10px}.md-hero-media figcaption{padding:15px}.md-hero-media figcaption div span{font-size:12px}.md-demo-info{display:block}.md-demo-info img{aspect-ratio:16/8;width:100%;height:auto}.md-demo-tabs button{gap:3px;font-size:12px}.md-demo-tabs button span{font-size:10px}.md-demo-work{gap:15px}.md-step{min-height:0}.md-principle-grid{grid-template-columns:1fr}.md-principle-grid article{padding:19px}.md-real-grid article{display:block}.md-real-grid article>a{aspect-ratio:2/1;min-height:0}.md-real-grid article>div{padding:18px}.md-instructor{grid-template-columns:84px minmax(0,1fr);gap:14px}.method-page .md-demo-nav .btn{padding:10px;font-size:12px}.md-demo-nav .md-prev{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.method-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Mobile classroom evidence: retain the entire screenshot and its explanation. */
+@media(max-width:760px){
+  .method-page .md-real-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+  .method-page .md-real-grid article{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;max-width:100%}
+  .method-page .md-real-grid article>a{
+    display:block;position:relative;width:100%;max-width:100%;height:auto;min-height:0;
+    aspect-ratio:auto;overflow:hidden;background:#102c4a;flex:none
+  }
+  .method-page .md-real-grid article>a>img{
+    display:block;width:100%;max-width:100%;height:auto;min-height:0;
+    max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;
+    transform:none!important;transition:none!important
+  }
+  .method-page .md-real-grid article>div{display:block;padding:14px 15px 16px;min-width:0}
+  .method-page .md-real-grid h3{font-size:19px;line-height:1.25;margin:0 0 7px}
+  .method-page .md-real-grid p{font-size:14px;line-height:1.5}
+  .method-page .md-real-grid article>a:focus-visible{outline:3px solid #e5be5e;outline-offset:-3px}
+}
