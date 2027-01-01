@@ -1169,3 +1169,60 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   body.listening-challenge main .lc-library-card{grid-template-columns:minmax(83px,31%) minmax(0,1fr)}
   main.cs-guide .cs-alphabet{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Mobile decision hierarchy: one strong action per group, supporting links stay available. */
+@media(max-width:760px){
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions{
+    display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center
+  }
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions>a.btn:not(.outline){
+    flex:1 1 100%;width:100%;min-height:46px
+  }
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions>a.btn.outline,
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions>a.text-link{
+    display:flex;align-items:center;justify-content:center;flex:1 1 120px;
+    width:auto;min-width:0;min-height:44px;padding:7px 3px;margin:0;
+    background:transparent;border-color:transparent;box-shadow:none;color:#0b3768;
+    font-size:13px;line-height:1.35;text-align:center;text-decoration:underline;text-underline-offset:3px;white-space:normal
+  }
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions>a.btn.outline:hover,
+  main:not(.story-home) :is(.intro,.goal-start,.catalog-entry,.timeline-page,.content,.booking-guide) .actions>a.text-link:hover{
+    background:transparent;color:#0755ad
+  }
+  body.club-page main :is(.cc-hero .actions,.cc-final-actions)>a.cc-light-outline,
+  body.book-detail main .book-hero .actions>a.book-outline,
+  body.method-page main .md-cta .md-cta-grid a.btn.outline,
+  main.cs-guide .cs-next-actions>a.cs-light-outline{
+    min-height:44px;background:transparent;border-color:transparent;box-shadow:none;
+    color:#eaf0f7;text-decoration:underline;text-underline-offset:4px;font-size:14px;white-space:normal
+  }
+  body.club-page main :is(.cc-hero .actions,.cc-final-actions)>a.cc-light-outline:hover,
+  body.book-detail main .book-hero .actions>a.book-outline:hover,
+  body.method-page main .md-cta .md-cta-grid a.btn.outline:hover,
+  main.cs-guide .cs-next-actions>a.cs-light-outline:hover{background:transparent;color:#fff}
+  body.method-page main .md-hero .actions>a.btn.outline,
+  main.cs-guide .cs-hero .actions>a.btn.outline{
+    min-height:44px;background:transparent;border-color:transparent;color:#0b3768;
+    font-size:14px;text-decoration:underline;text-underline-offset:4px
+  }
+  body.method-page main .md-hero .actions>a.btn.outline:hover,
+  main.cs-guide .cs-hero .actions>a.btn.outline:hover{background:transparent;color:#0755ad}
+  body.club-page main .cc-final-actions,body.club-page main .cc-hero .actions,
+  body.method-page main .md-hero .actions,body.method-page main .md-cta-grid>div:last-child,
+  main.cs-guide .cs-next-actions,main.cs-guide .cs-hero .actions,body.book-detail main .book-hero .actions{
+    display:flex;flex-direction:column;align-items:stretch;gap:4px
+  }
+  body.club-page main :is(.cc-hero .actions,.cc-final-actions)>a.cc-gold,
+  body.method-page main :is(.md-hero,.md-cta) .btn:not(.outline),
+  body.book-detail main .book-hero .actions>a.book-gold,
+  main.cs-guide :is(.cs-next-actions,.cs-hero .actions)>a.btn:not(.outline,.cs-light-outline){
+    width:100%;min-height:46px;justify-content:center
+  }
+  .story-home #pricing .card .program-actions>a.btn.outline{
+    background:transparent;border-color:transparent;color:#073b78;
+    min-height:44px;text-decoration:underline;text-underline-offset:3px
+  }
+  .story-home #pricing .card .program-actions>a.btn.outline:hover{background:transparent;color:#0755ad}
+  .story-home #pricing .card .program-actions{gap:3px}
+  .story-home #experimenta .actions>a.text-link{display:flex;align-items:center;justify-content:center;font-size:13px;min-height:44px;margin:0}
+}
