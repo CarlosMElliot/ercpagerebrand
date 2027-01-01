@@ -738,3 +738,92 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   header.nav .brand{font-size:15px}
   header.nav .nav-inner{width:calc(100% - 24px)}
 }
+
+/* Phone-only acquisition journey. The original desktop markup is restored on resize. */
+@media(max-width:760px){
+  body.erc-phone-journey>.erc-club-announcement{display:none}
+  .story-home .story-hero-copy>.story-hero-visual{margin:14px 0 0}
+  .story-home .story-hero-copy>.story-hero-visual .hero-stack-frames{max-height:none}
+  .story-home .story-hero-copy>.story-hero-visual .hero-stack-controls{min-height:40px}
+  .story-home .story-hero-copy>.story-hero-visual .hero-stack-dot{min-height:40px}
+  .story-home .story-hero-copy .hero-lead{margin-bottom:14px}
+  body:has(.mobile-bar) .story-home .story-hero .actions>.btn.outline{display:none}
+  .story-home .story-hero-copy .hero-enrollment{margin-top:14px}
+  .story-home .erc-mobile-hero-countdown{
+    display:block;background:#102e50;border:1px solid #c3a054;border-radius:8px;margin:12px 0 0;padding:12px
+  }
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-inner{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 12px;max-width:none
+  }
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-copy{
+    display:block;white-space:normal;font-size:13px;line-height:1.35
+  }
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-copy strong{display:block;font-weight:750}
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-copy>span{display:block;font-size:11px;margin-top:3px}
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-timer{gap:5px;padding:5px 7px}
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-timer b{font-size:15px}
+  .story-home .erc-mobile-hero-countdown .erc-club-announcement-inner>a{
+    grid-column:1/-1;min-height:44px;justify-content:center;border:1px solid #d6b96440;
+    border-radius:5px;color:#f5df9f;font-size:13px;text-align:center
+  }
+  .story-home .story-band{display:none}
+  .story-home #tipos-cursos .section-head{margin-bottom:14px}
+  .story-home .course-card-grid .course-preview{border-left:3px solid #c3a054}
+  .story-home .course-card-grid .course-preview:nth-child(2){border-left-color:#497e68}
+  .story-home .course-card-grid .course-preview:nth-child(3){border-left-color:#6862a2}
+  .story-home .course-card-grid .course-preview:nth-child(4){border-left-color:#bd783e}
+  .story-home .course-card-grid .course-preview:nth-child(5){border-left-color:#4a7591}
+  .story-home .erc-mobile-plan-chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  .story-home .erc-mobile-plan-chooser button{
+    display:flex;min-height:76px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;
+    text-align:left;background:white;border:1px solid #dce1e5;border-radius:7px;padding:10px;color:#0b3768
+  }
+  .story-home .erc-mobile-plan-chooser button strong{font-size:14px;line-height:1.3;font-weight:750}
+  .story-home .erc-mobile-plan-chooser button span{font-size:12px;line-height:1.3;color:#546373}
+  .story-home .erc-mobile-plan-chooser button[aria-pressed="true"]{
+    background:#edf2f8;border-color:#073b78;box-shadow:inset 0 -3px #cda43d
+  }
+  .story-home #pricing .erc-mobile-plans-active>.card[hidden]{display:none!important}
+  .story-home #pricing .erc-mobile-plans-active>.card{padding:15px;border:1px solid #c6d2df;box-shadow:none}
+  .story-home #pricing .erc-mobile-plans-active>.card h3{font-size:21px}
+  .story-home #evaluacion{background:#e8eef5;padding-bottom:8px}
+  .story-home #evaluacion .assessment-promo-grid>div:first-child,
+  .story-home #experimenta .demo-grid>div:last-child{
+    border:1px solid #d5dfe9;border-radius:9px;background:#fff;padding:15px
+  }
+  .story-home #evaluacion h2{font-size:clamp(26px,6.7vw,33px);margin-bottom:10px}
+  .story-home #evaluacion .micro,.story-home #experimenta .micro{font-size:12px;line-height:1.45;margin:9px 0 0}
+  .story-home #evaluacion .assessment-promo-grid>div>p:not(.eyebrow,.micro),
+  .story-home #experimenta .demo-grid>div:last-child>p:not(.eyebrow,.micro){font-size:14px;line-height:1.5}
+  .story-home #experimenta{background:#e8eef5;padding-top:0;padding-bottom:28px}
+  .story-home #experimenta .demo-grid>div:last-child>.eyebrow{display:none}
+  .story-home #experimenta h2{font-size:22px;line-height:1.2;margin-bottom:8px}
+  .story-home #experimenta .actions{margin-top:13px;gap:5px}
+  .story-home #experimenta .actions .btn{background:#fff;color:#073b78;border:1px solid #073b78}
+  .story-home #experimenta .actions .text-link{min-height:40px}
+  .story-home #comunidad-internacional{padding:16px 0}
+  .story-home #videos-erc .erc-reels-heading p:not(.eyebrow){font-size:14px}
+  .story-home #explora-erc .book-spotlight.book-feature{margin-top:14px}
+  .story-home #preguntas .faq{gap:8px}
+  .story-home #preguntas .faq details summary{min-height:48px;padding:12px 0}
+  .story-home #contact .form-grid{gap:8px}
+  .story-home #contact .next-steps{font-size:14px;margin:12px 0}
+  .story-home #contact .erc-mobile-secondary{margin:10px 0 0;background:#fff;border-color:#ffffff60}
+  .story-home #contact .erc-mobile-secondary .erc-mobile-fold-body{background:#073b78;color:#fff;padding:12px;border-radius:0 0 6px 6px}
+  .story-home #contact .erc-mobile-secondary .form{padding:0;border:0}
+  .story-home #contact .erc-mobile-secondary .form>h3{display:none}
+  body:has(.mobile-bar) .story-home #contact .form-grid>div:first-child .actions>a:first-child{display:none}
+  body:has(.mobile-bar) .story-home #contact .form-grid>div:first-child .actions>a.btn.outline{
+    background:#fff;color:#073b78;border-color:#fff
+  }
+  footer.footer .footer-row{gap:15px}
+  footer.footer .footer-row .erc-mobile-secondary{margin:6px 0;border-color:#deded6;background:transparent}
+  footer.footer .footer-row .erc-mobile-secondary>summary{font-size:14px}
+  footer.footer .footer-row .erc-mobile-secondary .erc-mobile-fold-body{padding:8px 12px}
+  footer.footer .footer-links{display:grid;gap:0;margin:0}
+  footer.footer .footer-links a{display:flex;align-items:center;min-height:40px;padding:5px 0;border-bottom:1px solid #e4e2d9}
+  footer.footer .footer-links a:last-child{border-bottom:0}
+  footer.footer .footer-row p{margin:9px 0}
+  /* A route's primary action remains visible in the shared mobile contact bar. */
+  .method-page .md-real-grid article>a>img{max-width:100%;height:auto}
+}
