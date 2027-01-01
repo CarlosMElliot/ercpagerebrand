@@ -115,6 +115,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
       a.href=url.href;
     }
     const place=a.dataset.placement||a.closest('section')?.id||'navigation';
+    if(a.dataset.navGroup){track('navigation_click',{menu_group:a.dataset.navGroup,destination:a.getAttribute('href'),device_menu:a.closest('.erc-mobile-menu')?'mobile':'desktop'});}
     if(a.href.startsWith('https://wa.me/'))track('whatsapp_click',{placement:place,program:a.dataset.program||'general'});
     if(a.href.startsWith('https://calendar.app.google/'))track('booking_click',{placement:place});
     if(a.getAttribute('href')==='/reservar/')track('booking_guide_click',{placement:place});
@@ -126,6 +127,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
   const dropdowns=[...document.querySelectorAll('.erc-nav-dropdown')];
   dropdowns.forEach(menu=>menu.addEventListener('toggle',()=>{
     if(!menu.open)return;
+    if(menu.dataset.navMenu)track('navigation_menu_open',{menu_group:menu.dataset.navMenu,device_menu:menu.closest('.erc-mobile-menu')?'mobile':'desktop'});
     dropdowns.forEach(other=>{if(other!==menu&&other.closest('nav')===menu.closest('nav'))other.open=false;});
   }));
   document.addEventListener('click',e=>{
