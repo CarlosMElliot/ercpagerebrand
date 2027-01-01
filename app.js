@@ -1,3 +1,40 @@
+/* ERC logo refresh animation. No additional dependencies or network requests. */
+(() => {
+  const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
+  const isRefresh=navigation ? navigation.type==='reload' : window.performance?.navigation?.type===1;
+  if(!isRefresh || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !document.body) return;
+  if(document.getElementById('erc-refresh-loader')) return;
+  const style=document.createElement('style');
+  style.textContent=`
+    #erc-refresh-loader{position:fixed;inset:0;z-index:2147483646;background:#fff;display:grid;place-items:center;pointer-events:none;animation:ercRefreshFade .88s ease both}
+    #erc-refresh-loader .erc-refresh-mark{position:relative;display:grid;place-items:center;width:clamp(118px,24vw,148px);aspect-ratio:1}
+    #erc-refresh-loader .erc-refresh-mark::before{content:"";position:absolute;inset:0;border:2px solid #e8edf1;border-top-color:#cda43d;border-right-color:#073b78;border-radius:50%;animation:ercRefreshOrbit .72s cubic-bezier(.2,.65,.35,1) both}
+    #erc-refresh-loader img{display:block;width:78%;height:auto;object-fit:contain;animation:ercRefreshLogo .55s cubic-bezier(.2,.65,.35,1) both}
+    @keyframes ercRefreshOrbit{from{transform:rotate(-65deg)}to{transform:rotate(295deg)}}
+    @keyframes ercRefreshLogo{from{opacity:.2;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+    @keyframes ercRefreshFade{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+    @media(prefers-reduced-motion:reduce){#erc-refresh-loader{display:none!important}}
+  `;
+  const overlay=document.createElement('div');
+  overlay.id='erc-refresh-loader';
+  overlay.setAttribute('aria-hidden','true');
+  const mark=document.createElement('div');
+  mark.className='erc-refresh-mark';
+  const logo=document.createElement('img');
+  logo.src='/assets/icon.png';
+  logo.alt='';
+  logo.width=192;
+  logo.height=192;
+  logo.decoding='async';
+  mark.append(logo);
+  overlay.append(mark);
+  document.head.append(style);
+  document.body.append(overlay);
+  const finish=()=>{overlay.remove();style.remove()};
+  overlay.addEventListener('animationend',e=>{if(e.target===overlay && e.animationName==='ercRefreshFade')finish()});
+  window.setTimeout(finish,1100);
+})();
+
 (() => {
   const cfg=window.ERC_CONFIG||{};
   const rows=window.ERC_EVENTS=[];
