@@ -827,3 +827,79 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
   /* A route's primary action remains visible in the shared mobile contact bar. */
   .method-page .md-real-grid article>a>img{max-width:100%;height:auto}
 }
+
+/* Mobile editorial book feature and accessible, compact FAQ. */
+@media(max-width:760px){
+  .story-home #explora-erc .section-head{margin-bottom:15px}
+  .story-home #explora-erc .section-head h2{font-size:clamp(27px,7vw,34px);margin-bottom:9px}
+  .story-home #explora-erc .book-spotlight.book-feature{
+    display:grid;grid-template-columns:minmax(85px,32%) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto auto;align-items:start;gap:5px 13px;
+    padding:16px;margin-top:16px;border-radius:10px;
+    background:#102e50;color:#fff;border:1px solid #244565
+  }
+  .story-home #explora-erc .book-spotlight .book-showcase{
+    grid-column:1;grid-row:1/4;align-self:center;min-height:0;max-height:none;
+    aspect-ratio:3/4;padding:9px 7px;background:#eee9dc;border-radius:6px
+  }
+  .story-home #explora-erc .book-showcase:before{display:none}
+  .story-home #explora-erc .book-showcase .book-cover-link{
+    width:auto;height:100%;max-width:100%;max-height:100%;
+    display:flex;align-items:center;justify-content:center;
+    transform:none;filter:drop-shadow(3px 5px 3px #102e503b)
+  }
+  .story-home #explora-erc .book-showcase .book-cover-link img{
+    width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain
+  }
+  .story-home #explora-erc .book-spotlight-copy{display:contents}
+  .story-home #explora-erc .book-spotlight-copy>.eyebrow{
+    grid-column:2;grid-row:1;font-size:10px;line-height:1.4;letter-spacing:.09em;margin:0;color:#e5c76e
+  }
+  .story-home #explora-erc .book-spotlight-copy>.eyebrow:before{display:none}
+  .story-home #explora-erc .book-spotlight-copy>h3{
+    grid-column:2;grid-row:2;font-size:clamp(22px,5.8vw,29px);line-height:1.14;margin:0
+  }
+  .story-home #explora-erc .book-spotlight-copy>.book-subtitle{
+    grid-column:2;grid-row:3;font-size:13px;line-height:1.4;margin:0;color:#e5c76e
+  }
+  .story-home #explora-erc .book-spotlight-copy>p:not(.eyebrow,.book-subtitle){
+    grid-column:1/-1;grid-row:4;font-size:14px;line-height:1.55;color:#e6eff7;margin:8px 0 9px
+  }
+  .story-home #explora-erc .book-spotlight-copy>.actions{
+    grid-column:1/-1;grid-row:5;display:flex;flex-direction:column;gap:4px;margin:0;width:100%
+  }
+  .story-home #explora-erc .book-spotlight-copy>.actions .btn{
+    width:100%;min-height:44px;padding:10px 12px;justify-content:center;font-size:14px;border-radius:5px
+  }
+  .story-home #explora-erc .book-spotlight-copy .book-outline{
+    border-color:transparent;background:transparent;color:#e4eaf2;text-decoration:underline;text-underline-offset:4px
+  }
+  .story-home #explora-erc .resource-links{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:12px
+  }
+  .story-home #explora-erc .resource-links a{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+    font-size:13px;line-height:1.35;border:1px solid #dce1e5;border-radius:6px;padding:8px;
+    background:#fff;text-decoration:none
+  }
+  .story-home #preguntas .faq{gap:12px}
+  .story-home #preguntas .faq .section-head{margin:0 0 5px}
+  .story-home #preguntas .faq .section-head h2{margin-bottom:8px}
+  .story-home #preguntas .faq>div:last-child{display:grid;gap:7px;min-width:0}
+  .story-home #preguntas .faq details{
+    padding:0;border:1px solid #dedfd8;border-radius:8px;background:#fff;min-width:0
+  }
+  .story-home #preguntas .faq details:first-child{border-top:1px solid #dedfd8}
+  .story-home #preguntas .faq details summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:48px;padding:11px 13px;font-size:14px;line-height:1.4;font-weight:700
+  }
+  .story-home #preguntas .faq details summary::-webkit-details-marker{display:none}
+  .story-home #preguntas .faq details summary:after{
+    content:"+";display:block;flex:none;font-size:20px;line-height:1;font-weight:500;color:#0b3768
+  }
+  .story-home #preguntas .faq details[open]{border-color:#b7c7d6}
+  .story-home #preguntas .faq details[open] summary:after{content:"−"}
+  .story-home #preguntas .faq details[open] summary{border-bottom:1px solid #edf0f2}
+  .story-home #preguntas .faq details p{font-size:14px;line-height:1.55;padding:11px 13px 14px;margin:0;color:#536272}
+}
