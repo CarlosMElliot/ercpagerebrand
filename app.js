@@ -592,3 +592,56 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     try{const url=new URL(a.href,location.href);if(url.origin===location.origin&&url.pathname===location.pathname)reveal(url.hash)}catch{}
   });
 })();
+
+/* Platform-independent arrows for dynamically generated navigation and CTA labels. */
+(() => {
+  const paths = {
+    '↗':'M7 17 17 7 M7 7h10v10',
+    '→':'M4 12h15 M13 6l6 6-6 6',
+    '←':'M20 12H5 M11 6l-6 6 6 6',
+    '↓':'M12 4v15 M6 13l6 6 6-6',
+    '↑':'M12 20V5 M6 11l6-6 6 6',
+    '↻':'M20 11a8 8 0 1 1-2.4-5.7 M20 3v7h-7'
+  };
+  const glyphs=/[↗→←↓↑↻][\uFE0E\uFE0F]?/g;
+  const controls='a,button,summary,label,[role="button"],.choice-arrow,.memory-arrow,.md-expand,.cc-visual-arrow';
+  const ns='http://www.w3.org/2000/svg';
+  function icon(ch) {
+    const svg=document.createElementNS(ns,'svg');
+    const attrs={class:'erc-ui-arrow',width:'1em',height:'1em',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false',style:'display:inline-block;vertical-align:-.125em;flex:none'};
+    for(const [key,value] of Object.entries(attrs))svg.setAttribute(key,value);
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',paths[ch]);svg.append(path);return svg;
+  }
+  function replace(node) {
+    const value=node.nodeValue;
+    if(!value||!/[↗→←↓↑↻]/.test(value))return;
+    const parent=node.parentElement;
+    if(!parent||!parent.closest(controls)||parent.closest('script,style,svg,code,pre,textarea'))return;
+    let last=0,changed=false;
+    const fragment=document.createDocumentFragment();
+    for(const match of value.matchAll(glyphs)){
+      const at=match.index,end=at+match[0].length;
+      if(value.slice(0,at).trim()&&value.slice(end).trim())continue;
+      fragment.append(value.slice(last,at),icon(match[0][0]));
+      last=end;changed=true;
+    }
+    if(changed){fragment.append(value.slice(last));node.replaceWith(fragment);}
+  }
+  function scan(node) {
+    if(node.nodeType===Node.TEXT_NODE){replace(node);return;}
+    if(node.nodeType!==Node.ELEMENT_NODE)return;
+    if(node.matches('script,style,svg,code,pre,textarea'))return;
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    const targets=[];
+    while(walker.nextNode())if(/[↗→←↓↑↻]/.test(walker.currentNode.nodeValue))targets.push(walker.currentNode);
+    targets.forEach(replace);
+  }
+  scan(document.body);
+  new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==='characterData')replace(record.target);
+      else for(const node of record.addedNodes)scan(node);
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
