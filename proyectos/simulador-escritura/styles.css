@@ -49,6 +49,7 @@ label.field-label{display:block; font-size:13px; font-weight:600; color:var(--in
   color:var(--text);
 }
 #studentName:focus{outline:2px solid var(--ink); outline-offset:1px;}
+#studentName::placeholder,textarea::placeholder{color:#a8bacd;opacity:1}
 .field-block{margin-bottom:28px;}
 
 .passage-choices{display:flex; flex-direction:column; gap:10px;}
