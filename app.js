@@ -107,6 +107,38 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     const remembered=sessionStorage.getItem('erc_campaign_source');
     campaignSource=Object.hasOwn(knownSources,incoming)?knownSources[incoming]:Object.hasOwn(knownSources,remembered)?knownSources[remembered]:'';
   }catch{}
+  // Attribution uses only fixed program identifiers and public, non-personal context.
+  const programLabels={
+    'Orientación inicial':'general','Inglés conversacional':'conversacion',
+    'Inglés enfocado en la gramática':'gramatica','Aprendizaje basado en la neurociencia':'neuroaprendizaje',
+    'Reducción del acento':'pronunciacion','Primeros pasos en la escritura':'escritura',
+    'Conversation Club':'conversation_club','Full Training ERC':'full_training',
+    'One-on-One':'one_on_one','Study Plus':'study_plus','Inglés para el trabajo':'work_english'
+  };
+  const programIds=new Set(['general','course_interest','conversacion','gramatica','neuroaprendizaje','pronunciacion','escritura','conversation_club','full_training','one_on_one','study_plus','call_center','work_english','interviews','listening_challenge','listening_accelerator_interest','fixing_my_voice','private_lessons']);
+  const normalizeProgram=value=>programIds.has(value)?value:Object.hasOwn(programLabels,value)?programLabels[value]:'';
+  const routePrograms={
+    '/conversation-club/':'conversation_club','/ingles-para-call-center/':'call_center',
+    '/guias/ingles-atencion-cliente/':'call_center','/ingles-conversacional/':'conversacion',
+    '/ingles-para-trabajo/':'work_english','/ingles-para-entrevistas/':'interviews',
+    '/clases-particulares-ingles/':'private_lessons','/listening-challenge/':'listening_challenge',
+    '/libros/':'fixing_my_voice','/lineas-de-tiempo/conversacional/':'conversacion',
+    '/lineas-de-tiempo/gramatica/':'gramatica','/lineas-de-tiempo/neuro/':'neuroaprendizaje',
+    '/lineas-de-tiempo/acento/':'pronunciacion','/lineas-de-tiempo/escritura/':'escritura'
+  };
+  const contextualProgram=a=>{
+    const explicit=normalizeProgram(a.dataset.program);
+    if(explicit&&explicit!=='general'&&explicit!=='course_interest')return explicit;
+    const catalog=normalizeProgram(a.closest('.catalog-entry')?.id);
+    if(catalog)return catalog;
+    if(a.dataset.placement==='plan_finder'){
+      const plan=normalizeProgram(document.querySelector('#finder-contact')?.dataset.program);
+      if(plan)return plan;
+    }
+    return routePrograms[location.pathname.replace(/\/?$/,'/')]||explicit||'general';
+  };
+  const contextualPlacement=a=>a.dataset.placement||a.closest('section[id]')?.id||
+    (a.closest('.mobile-bar')?'mobile_bar':a.closest('header,nav')?'navigation':a.closest('footer')?'footer':a.closest('main')?'page_body':'other');
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');if(!a)return;
     if(campaignSource&&a.href.startsWith('https://wa.me/')){
@@ -114,13 +146,13 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
       if(!message.includes('Referencia de campaña:'))url.searchParams.set('text',message+' Referencia de campaña: '+campaignSource+'.');
       a.href=url.href;
     }
-    const place=a.dataset.placement||a.closest('section')?.id||'navigation';
+    const place=contextualPlacement(a),program=contextualProgram(a);
     if(a.dataset.navGroup){track('navigation_click',{menu_group:a.dataset.navGroup,destination:a.getAttribute('href'),device_menu:a.closest('.erc-mobile-menu')?'mobile':'desktop'});}
-    if(a.href.startsWith('https://wa.me/'))track('whatsapp_click',{placement:place,program:a.dataset.program||'general'});
-    if(a.href.startsWith('https://calendar.app.google/'))track('booking_click',{placement:place});
-    if(a.getAttribute('href')==='/reservar/')track('booking_guide_click',{placement:place});
-    if(a.dataset.program)track('select_item',{item:a.dataset.program});
-    if(['assessment_cta','goal_page_click','social_channel_click','email_inquiry_click','classroom_course_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general'});
+    if(a.href.startsWith('https://wa.me/'))track('whatsapp_click',{placement:place,program});
+    if(a.href.startsWith('https://calendar.app.google/'))track('booking_click',{placement:place,program});
+    if(a.origin===location.origin&&a.pathname.replace(/\/?$/,'/')==='/reservar/')track('booking_guide_click',{placement:place,program});
+    if(a.dataset.program)track('select_item',{item:program,program});
+    if(['assessment_cta','goal_page_click','social_channel_click','email_inquiry_click','classroom_course_click'].includes(a.dataset.event))track(a.dataset.event,{placement:place,topic:a.dataset.topic||'general',program});
     const menu=a.closest('.mobile-nav');if(menu)menu.open=false;
   });
   // Native disclosure menus: one open group per navigation, click-away and Escape.
@@ -151,14 +183,16 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
       const goal=intent.value;
       const msg='Hola ERC Academy, me interesa '+goal+'. ¿Me pueden orientar sobre horarios y opciones de estudio?';
       wa.href='https://wa.me/'+cfg.phone+'?text='+encodeURIComponent(msg);
-      wa.dataset.program=goal;
+      wa.dataset.program=normalizeProgram(goal)||'general';
       const recipient=cfg.email||'erc.academianic@gmail.com', subject='Consulta ERC Academy: '+goal;
-      email.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);
+      const emailMessage=msg+(campaignSource?' Referencia de campaña: '+campaignSource+'.':'');
+      email.dataset.program=normalizeProgram(goal)||'general';
+      email.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(emailMessage);
       const gmail=document.querySelector('#lead-gmail'),outlook=document.querySelector('#lead-outlook');
-      if(gmail)gmail.href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body:msg});
-      if(outlook)outlook.href='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:recipient,subject,body:msg});
+      if(gmail){gmail.dataset.program=email.dataset.program;gmail.href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body:emailMessage});}
+      if(outlook){outlook.dataset.program=email.dataset.program;outlook.href='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:recipient,subject,body:emailMessage});}
     };
-    intent.addEventListener('change',()=>{update();track('lead_intent_select',{program:intent.value,placement:'contact_intent'})});update();
+    intent.addEventListener('change',()=>{update();track('lead_intent_select',{program:normalizeProgram(intent.value)||'general',placement:'contact_intent'})});update();
     const copy=document.querySelector('#lead-copy-email'),address=document.querySelector('#lead-email-address'),status=document.querySelector('#lead-copy-status');
     if(copy&&address&&status){copy.addEventListener('click',async()=>{
       address.focus({preventScroll:true});address.select();
