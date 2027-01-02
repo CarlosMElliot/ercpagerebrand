@@ -242,8 +242,8 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
     if(preference.matches || window.matchMedia('(max-width:760px)').matches || document.hidden || !el.getClientRects().length) return;
     const {delay=0, distance=16, duration=500, type='up'}=options;
     const keyframes=type==='visual'
-      ? [{opacity:.78,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}]
-      : [{opacity:.72,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}];
+      ? [{translate:'0 16px',scale:'.985'},{translate:'0 0',scale:'1'}]
+      : [{translate:'0 '+distance+'px'},{translate:'0 0'}];
     const a=el.animate(keyframes,{duration,delay,easing:'cubic-bezier(.18,.75,.24,1)',fill:'backwards'});
     active.add(a);a.finished.catch(()=>{}).finally(()=>active.delete(a));
     return a;
@@ -309,7 +309,7 @@ if (['ercpagerebrand.vercel.app','www.ercacademynic.com'].includes(location.host
   const pulse=el=>{
     if(!el || !el.getClientRects().length || preference.matches)return;
     feedback.get(el)?.cancel();
-    const a=el.animate([{opacity:.82,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:280,easing:'ease-out'});
+    const a=el.animate([{translate:'0 5px'},{translate:'0 0'}],{duration:280,easing:'ease-out'});
     feedback.set(el,a);active.add(a);a.finished.catch(()=>{}).finally(()=>active.delete(a));
   };
   main.addEventListener('change',e=>{
