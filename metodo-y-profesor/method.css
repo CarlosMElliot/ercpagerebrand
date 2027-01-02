@@ -49,7 +49,7 @@
 .md-demo-work{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:22px;min-width:0}
 .md-demo-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-bottom:1px solid var(--md-line)}
 .md-demo-tabs button{background:transparent;border:0;padding:12px 5px 14px;color:#526477;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:14px;border-bottom:3px solid transparent}
-.md-demo-tabs button span{font-size:10px;color:#738292}
+.md-demo-tabs button span{font-size:10px;color:#46586a}
 .md-demo-tabs button[aria-pressed=true]{color:var(--md-navy);background:#edf3fa;border-bottom-color:var(--md-gold)}
 .md-demo-tabs button[aria-pressed=true] span{color:var(--md-navy)}
 .md-step{flex:1;min-height:210px}
