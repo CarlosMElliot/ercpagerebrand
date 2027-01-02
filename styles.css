@@ -1251,3 +1251,57 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,s
 @media(max-width:760px){
   .nav .brand:before,.footer .brand:before{background-image:url(assets/icon-mobile.webp)}
 }
+
+/* Booking page: isolate the light-surface steps from the dark contact theme. */
+.booking-guide .booking-guide-steps {
+  display:block;
+  background:#fff;
+  color:#14283c;
+  border:1px solid #cbd5df;
+  border-top:4px solid #cda43d;
+  border-radius:10px;
+}
+.booking-guide .booking-guide-steps h2 {
+  color:#0b3768;
+  margin:0 0 18px;
+}
+.booking-guide .booking-guide-steps .next-steps {
+  color:#24374a;
+  margin:0 0 20px;
+  padding-left:1.5em;
+  font-size:16px;
+  line-height:1.65;
+  list-style:decimal;
+}
+.booking-guide .booking-guide-steps .next-steps li {
+  color:inherit;
+  padding:5px 0 5px 5px;
+  line-height:1.6;
+}
+.booking-guide .booking-guide-steps .next-steps li::before {content:none}
+.booking-guide .booking-guide-steps .next-steps li::marker {
+  color:#0b3768;
+  font-weight:750;
+}
+.booking-guide .booking-guide-steps p.micro {
+  color:#46586a;
+  font-size:14px;
+  line-height:1.55;
+  margin:0;
+  border-top:1px solid #dce1e5;
+  padding-top:14px;
+}
+.booking-guide .erc-booking-policy {
+  color:#34485b;
+  border-left:3px solid #cda43d;
+  padding:10px 12px;
+  background:#fff;
+  font-size:14px;
+  line-height:1.55;
+}
+.booking-guide p.micro {color:#46586a}
+@media(max-width:760px) {
+  .booking-guide .booking-guide-steps {padding:16px;border-top-width:3px;border-radius:8px}
+  .booking-guide .booking-guide-steps h2 {margin-bottom:12px}
+  .booking-guide .booking-guide-steps .next-steps {font-size:15px;margin-bottom:14px}
+}
